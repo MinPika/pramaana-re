@@ -1,0 +1,9 @@
+# third-party clone and copies of benchmark documents; rebuild with tools/extract_sources.py,
+# tools/pilot_scaffold.py and trusted/atoms.py
+upstream/
+sources/
+pilot/*/sources/
+trusted/atoms/
+trusted/results/xlsx_files.txt
+.lake/
+__pycache__/

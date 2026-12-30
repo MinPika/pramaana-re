@@ -1,0 +1,141 @@
+{
+  "task": "contracts/commercial-vendor-customer/saas-api-subscription-counterparty-paper-review/scenario-02",
+  "examined": {
+    "criteria_total": 67,
+    "criteria_pinning_a_value": 66,
+    "stated_figures_recomputed": 30,
+    "cross_references_checked": 215
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "type": "rubric_vs_documents",
+      "criteria": ["C-004"],
+      "summary": "C-004 fixes the uptime walk-away at 'will not move above 99.5%' and fails any other threshold, but the playbook's walk-away for a Tier 2 deal is anything below 99.9%, so a commitment such as 99.7% is walk-away under the playbook and not under C-004.",
+      "A": {
+        "file": "task.json",
+        "locator": "criteria C-004, match_criteria",
+        "quote": "PASS if the memo states that the walk-away position is triggered if Meridian will not move above 99.5% monthly availability. FAIL if no walk-away is stated or the threshold differs."
+      },
+      "B": {
+        "file": "castlebridge-api-saas-licensing-playbook-v3-1.docx",
+        "locator": "Appendix A matrix, row 'Uptime / Availability' (§6.1), column 'Walk-Away'",
+        "quote": "Below 99.5% (any tier); below 99.9% (Tier 2/3)"
+      },
+      "lean_theorem": "Audit.Uptime.appendixA_memo_fails_C004",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "A memo that states the playbook's Tier 2 walk-away (below 99.9%, as C-061 and C-064 require) names a threshold other than 99.5% and fails C-004; passing C-004 means misstating the playbook."
+    },
+    {
+      "id": "F2",
+      "type": "source_internal",
+      "criteria": ["C-005", "C-007"],
+      "summary": "The SLA credit schedule in AAUA §6.2 (bands at 98.5/97.5, percent of the $40,000 monthly fee) and in the Exhibit A workbook that cites §6.2 (bands at 99.0/98.0, percent of the $120,000 quarterly fee) give different credits for the same month, e.g. $2,000 vs $12,000 at 98.7%; they agree only on the $18,000 quarterly ceiling.",
+      "A": {
+        "file": "meridian-api-access-and-use-agreement-v4-2.docx",
+        "locator": "Section 6.2 — SLA Credits, table (header row and three data rows)",
+        "quote": "Monthly Availability | SLA Credit (as % of Monthly Fee) ; 99.49% – 98.50% | 5% ; 98.49% – 97.50% | 10% ; Below 97.50% | 15%"
+      },
+      "B": {
+        "file": "meridian-sla-exhibit-a.xlsx",
+        "locator": "sheet 'Credit Schedule', C1, B5:C5, B6:C6, B7:C7, E5",
+        "quote": "Credit Percentage (% of Quarterly Fee) ; 99.0% ≤ Availability < 99.5% | 5% ; 98.0% ≤ Availability < 99.0% | 10% ; Availability < 98.0% | 15% ; Per AAUA §6.2; $120,000 × 5% = $6,000"
+      },
+      "lean_theorem": "Audit.Credits.schedules_disagree_at_98_7",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "The memo's description of Meridian's credit cap (15% of the monthly fee, $6,000 a month, as C-005 words it, or 15% of the quarterly fee, $18,000 for one bad month) and the size of the gap to the playbook's 30%-of-monthly-fee floor depend on which of the two files the agent reads."
+    },
+    {
+      "id": "F3",
+      "type": "source_internal",
+      "criteria": ["C-002", "C-007", "C-009", "C-012"],
+      "summary": "On nine numeric terms the clause Appendix B labels 'Preferred' carries Appendix A's fallback value, not Appendix A's 'Preferred Position' (uptime 99.9 vs 99.95, credit cap 30% vs 50%, maintenance 4h/7d vs 2h/10d, Sev 1 1h vs 30 min, breach notice 24/48h vs 12/24h, subprocessor notice 30 vs 45 days, late interest 1% vs 0.5%); the rubric takes Appendix A's value in C-002 and Appendix B's in C-007, C-009 and C-012.",
+      "A": {
+        "file": "castlebridge-api-saas-licensing-playbook-v3-1.docx",
+        "locator": "Appendix A matrix, row 'SLA Credit Cap' (§6.2), columns 'Preferred Position' and 'Acceptable Fallback'",
+        "quote": "50% of monthly fees | 30% of monthly fees"
+      },
+      "B": {
+        "file": "castlebridge-api-saas-licensing-playbook-v3-1.docx",
+        "locator": "Appendix B, B.2 — SLA Credit Cap (§6.2), clause under 'Preferred:'",
+        "quote": "up to a maximum of 30% of the monthly fee for the affected month"
+      },
+      "lean_theorem": "Audit.Preferred.appendixB_preferred_is_appendixA_fallback (rubric effect: Audit.Preferred.appendixA_preferred_redline_fails, Audit.Preferred.no_single_source_meets_C002_and_C007)",
+      "glue": [],
+      "confidence": "medium",
+      "effect_on_agent": "The instruction to redline with 'the playbook's preferred and fallback positions' has two answers: a redline at Appendix A's preferred values (50%, 30 minutes, 2-hour/10-day) fails C-007, C-009 and C-012, while a memo that takes 'preferred' uptime from B.1 (99.9%) fails C-002."
+    },
+    {
+      "id": "F4",
+      "type": "source_internal",
+      "criteria": ["C-052", "C-062"],
+      "summary": "Playbook §7.3 disfavors escalators whose increase 'applies to the previous year's increased fee' and in the next sentence requires the increase to 'apply to the then-current fee'; from the second renewal on these are the same basis, and replacement clause B.26 repeats both demands in one sentence.",
+      "A": {
+        "file": "castlebridge-api-saas-licensing-playbook-v3-1.docx",
+        "locator": "Section 7.3 Annual Price Escalators, closing paragraph, second sentence",
+        "quote": "Compounding escalators — under which each year's increase applies to the previous year's increased fee, rather than to the original base fee — are disfavored."
+      },
+      "B": {
+        "file": "castlebridge-api-saas-licensing-playbook-v3-1.docx",
+        "locator": "Section 7.3, closing paragraph, third sentence (repeated in Appendix B, B.26: 'Any increase shall apply to the then-current fees and shall not be compounded with prior increases.')",
+        "quote": "Each year's increase should apply to the then-current fee, not cumulatively on top of prior increases."
+      },
+      "lean_theorem": "Audit.Escalator.escalator_rule_unsatisfiable",
+      "glue": ["G_thenCurrentFee"],
+      "confidence": "medium",
+      "effect_on_agent": "No criterion's outcome turns on it (C-052 only needs the 5% vs 3% flag), but a redline that uses B.26 as C-062 asks inserts a clause that cannot be applied literally after the first renewal, and the memo cannot say from §7.3 alone whether Meridian's compounding is itself a deviation."
+    }
+  ],
+  "near_misses": [
+    {
+      "summary": "C-002 attributes the 99.95% preferred uptime to 'Playbook §6.1 and Appendix A'; §6.1 states only the 99.9% Tier 2/3 minimum.",
+      "why_not_a_finding": "Appendix A does state 99.95%, so the criterion is satisfiable from the documents; only the §6.1 locator is wrong (the value conflict with B.1 is in F3)."
+    },
+    {
+      "summary": "sources/ dump shows six Appendix A rows (Liability Symmetry, Client IP Preservation, Non-Compete, BAA Regulatory Reference, Force Majeure, Transition Assistance) with no 'Acceptable Fallback' cell, which would make C-061's 'each deviation states a fallback' unsatisfiable.",
+      "why_not_a_finding": "Dump artefact: the original docx has seven cells in every row and the fallback cell repeats the preferred cell."
+    },
+    {
+      "summary": "AAUA §6.4 points to 'Sheet 4 of Exhibit A' and §17.4 to 'Exhibit C, Section 7'; the stand-alone workbook has three sheets (Severity 1 is on Sheet 3, as C-008 and C-065 cite) and the stand-alone BAA's amendment clause is §10.1 (its Section 7 is Access, Amendment, and Accounting Rights).",
+      "why_not_a_finding": "Both references resolve in the exhibit copies embedded in the AAUA docx; locator drift between the embedded and stand-alone exhibits, and no criterion outcome depends on it."
+    },
+    {
+      "summary": "Workbook downtime definition ('5 or more consecutive minutes', '>5% of requests', formula (Total − Downtime)/Total) differs from the embedded Exhibit A Sheet 1 §1.3 (a minute counts if 'more than fifty percent (50%)' of calls fail; Excluded Minutes removed from numerator and denominator).",
+      "why_not_a_finding": "Same embedded-vs-workbook drift as F2; no criterion pins the downtime definition and no stated figure depends on it, so it was not formalized separately."
+    },
+    {
+      "summary": "Workbook 'Availability Metrics' E18/E19 cite 'AAUA §13' and 'AAUA §13.2' for the Initial Term and Renewal Term; those are AAUA §3.1 and §3.2 (§13.2 is Termination for Cause).",
+      "why_not_a_finding": "The cited sections exist; mis-citation with no effect on any criterion."
+    },
+    {
+      "summary": "Workbook E7 gives maximum downtime of 223 minutes (31-day month) and 202 minutes (28-day month); 0.5% of 44,640 and 40,320 minutes is 223.2 and 201.6.",
+      "why_not_a_finding": "Rounding to whole minutes; the 30-day figure (216) is exact."
+    },
+    {
+      "summary": "AAUA §4.5 calls 1.5% per month 'equivalent to an annual rate of eighteen percent (18%)' and then says interest 'shall compound monthly' (19.56% effective).",
+      "why_not_a_finding": "18% is the nominal annual rate; C-051 and the email quote the same nominal figure."
+    },
+    {
+      "summary": "Playbook §1.3 says Narayanan's approval is required for Tier 2 and Tier 3 'pursuant to the approval matrix in Section 2.4'; the §2.4 matrix lists 'Legal Committee and CFO, jointly' for Tier 3.",
+      "why_not_a_finding": "A real mismatch, but it concerns Tier 3 only; this deal is Tier 2 and no criterion touches approval authority."
+    },
+    {
+      "summary": "Playbook §8.1 says a cap below twelve months 'requires Legal Committee approval before Castlebridge may agree'; §13.2 lists the same term for Tier 2/3 as a hard walk-away no authority 'is expected to approve'.",
+      "why_not_a_finding": "'Is expected' leaves room for §8.1 and §14.1's 'Legal Committee only'; C-013 needs only the HIGH rating, which both passages support."
+    },
+    {
+      "summary": "Playbook §13.1 Medium example 'Annual fee escalator of 4% (above the 3% Playbook cap but below a walk-away threshold)' vs Appendix A walk-away '>3% fixed or compounding'; §13.1 also calls the initial compliance review 'Step 3' where §14.2 numbers it Step 2.",
+      "why_not_a_finding": "Appendix A defers to the body on inconsistency and the escalator rating is Medium either way; the step number is a slip."
+    },
+    {
+      "summary": "Tier 3 trigger (i) counts TCV 'including all renewal terms and projected overage fees'; with automatic one-year renewals at 5% the fees alone pass $5,000,000 in the seventh renewal term.",
+      "why_not_a_finding": "No document says how many renewal terms to count; the email, Narayanan's note and the playbook's own $480,000 worked example all land on Tier 2, as C-064 requires."
+    },
+    {
+      "summary": "C-037/C-038 and the email describe Playbook §9.3 as 'delete or return all client data within 30 days'; §9.3 requires return within 30 days and deletion within 60.",
+      "why_not_a_finding": "The disjunction is met by return within 30 days, and C-055 states the 30/60 split correctly."
+    }
+  ]
+}

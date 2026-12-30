@@ -1,0 +1,183 @@
+{
+  "task": "contracts/commercial-vendor-customer/non-disclosure-agreement-counterparty-paper-review",
+  "examined": {
+    "criteria_total": 63,
+    "criteria_pinning_a_value": 57,
+    "stated_figures_recomputed": 21,
+    "cross_references_checked": 133
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "type": "rubric_internal",
+      "criteria": ["C-034", "C-035", "C-037"],
+      "summary": "C-034 (and the titles of C-031/C-032/C-033: 6 + 3 + 2) fixes the identified deviations at eleven, while C-035 and C-037 each require something for \"each of the ten identified deviations\"; no set of ten is defined anywhere.",
+      "A": {
+        "file": "task.json",
+        "locator": "criteria C-034, match_criteria",
+        "quote": "covering at minimum the eleven core items (6 High + 3 Medium + 2 Low)"
+      },
+      "B": {
+        "file": "task.json",
+        "locator": "criteria C-035, match_criteria (same phrase in C-037: \"for each of the ten identified deviations\")",
+        "quote": "PASS if for each of the ten identified deviations the memo addresses Verdantis's negotiation positions drawn from the playbook"
+      },
+      "lean_theorem": "Audit.Count.F1",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "A grader applying C-035 or C-037 has no defined list of ten, so a memo and redline that cover all eleven core items can be scored against an unspecified subset; the agent cannot tell which item is meant to be outside the ten."
+    },
+    {
+      "id": "F2",
+      "type": "source_internal",
+      "criteria": ["C-014", "C-016", "C-031", "C-032"],
+      "summary": "The playbook rates a 3-to-5-year survival demand that is under active negotiation Medium Risk in the body (§4.1) and High Risk in the Appendix A chart; the Calyx draft's 5-year period falls in that range (Appendix A itself says the body controls).",
+      "A": {
+        "file": "verdantis-ma-nda-playbook-v4-2.docx",
+        "locator": "Section 4.1, Walk-Away Position",
+        "quote": "a counterparty demand for a survival period between 3 and 5 years that is the subject of active negotiation remains a Medium Risk deviation"
+      },
+      "B": {
+        "file": "verdantis-ma-nda-playbook-v4-2.docx",
+        "locator": "Appendix A chart, row 6",
+        "quote": "| Survival Period | §4.1 | Exceeds 3 years or is indefinite | High Risk |"
+      },
+      "lean_theorem": "Audit.Survival.F2",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "No pass/fail effect in this rubric: C-014, C-016, C-031 and C-032 expressly accept either tier, so the agent only has to pick one tier and name the matching approver."
+    },
+    {
+      "id": "F3",
+      "type": "source_internal",
+      "criteria": [],
+      "summary": "A return/destruction deadline of 10 to 14 business days with both carve-outs kept is listed as a Medium Risk example in §2.1 but is Low Risk in §5.2 and in Appendix A.",
+      "A": {
+        "file": "verdantis-ma-nda-playbook-v4-2.docx",
+        "locator": "Section 2.1, Medium Risk examples, second bullet",
+        "quote": "Return/destruction timelines that are compressed below the preferred 15-business-day period but are not fewer than 10 business days, or that omit one (but not both) of the standard retention carve-outs;"
+      },
+      "B": {
+        "file": "verdantis-ma-nda-playbook-v4-2.docx",
+        "locator": "Section 5.2, Fallback Position (Appendix A row 9 agrees: \"Fewer than 15 business days but at least 10 business days (with carve-outs) | Low Risk\")",
+        "quote": "A timeline between 10 and 15 business days is a Low Risk deviation if both carve-outs are preserved."
+      },
+      "lean_theorem": "Audit.ReturnTimeline.F3",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "None for this draft: the Calyx deadline is 5 business days with no carve-outs, which §5.2 and Appendix A both rate Medium Risk, as C-019 and C-032 expect; the conflict would only matter for a counter-proposal in the 10-to-14-day range."
+    },
+    {
+      "id": "F4",
+      "type": "rubric_vs_documents",
+      "criteria": ["C-033"],
+      "summary": "C-033 passes a memo that categorizes \"exactly these two items\" as Low Risk, but the playbook expressly rates two further departures present in the Calyx draft Low Risk (return/destruction triggered only on written request, §5.1; no jury-trial waiver, §9.2), so a memo that lists every deviation as instructed has at least four Low Risk items and meets neither the PASS clause nor the FAIL clause.",
+      "A": {
+        "file": "task.json",
+        "locator": "criteria C-033, match_criteria",
+        "quote": "PASS if the memo categorizes exactly these two items as Low Risk: (1) governing law/forum, (2) warranty disclaimer breadth (missing fraud/intentional-misrepresentation savings clause). FAIL if any of these two are not listed as Low Risk or if additional items are incorrectly classified as Low Risk."
+      },
+      "B": {
+        "file": "verdantis-ma-nda-playbook-v4-2.docx",
+        "locator": "Section 5.1, Fallback Position (the Calyx draft's only trigger, Section 7(a): \"Upon the written request of the Disclosing Party at any time\"); second instance Section 9.2, Fallback Position: \"Silence on jury-trial waiver is a Low Risk deviation and does not require escalation.\" (the Calyx draft has no jury-trial waiver)",
+        "quote": "Verdantis may accept a provision under which the obligation to return or destroy Confidential Information is triggered only upon written request by the Disclosing Party, without an automatic trigger upon termination of discussions."
+      },
+      "lean_theorem": "Audit.LowRisk.F4",
+      "glue": [],
+      "confidence": "medium",
+      "effect_on_agent": "A memo that follows the instruction to cover every deviation (and Prescott's \"even lower-risk ones\") lists more than two Low Risk items and can be failed on a literal reading of \"exactly these two\"; a memo that stops at the two rubric items omits deviations the playbook requires to be flagged. The finding rests on reading \"exactly\" literally; the FAIL clause (\"incorrectly classified\") reads the other way."
+    },
+    {
+      "id": "F5",
+      "type": "source_internal",
+      "criteria": [],
+      "summary": "The standard form, which Castellano's email says reflects the playbook's preferred positions and which the instructions make the reference for preferred language, departs from the playbook's Preferred Position on five points: who elects return or destruction (A/B), the fifth exclusion, the agreement term, successor assignment, and the jury-trial waiver.",
+      "A": {
+        "file": "verdantis-ma-nda-playbook-v4-2.docx",
+        "locator": "Section 5.2, Preferred Position",
+        "quote": "the Receiving Party shall return to the Disclosing Party or destroy (at the Receiving Party's election) all Confidential Information"
+      },
+      "B": {
+        "file": "verdantis-standard-form-nda.docx",
+        "locator": "Section 6.1",
+        "quote": "the Receiving Party shall, at the Disclosing Party's election, promptly (and in any event within fifteen (15) business days of such written request or termination of discussions) either (a) return to the Disclosing Party all Confidential Information"
+      },
+      "additional_pairs": [
+        {
+          "point": "claim that the two agree",
+          "A": {"file": "castellano-to-lindquist-playbook-transmittal.eml", "locator": "Standard-Form Mutual NDA paragraph", "quote": "Where the playbook identifies a preferred position, the standard form reflects our customary drafting of that position."}
+        },
+        {
+          "point": "fifth standard exclusion",
+          "A": {"file": "verdantis-ma-nda-playbook-v4-2.docx", "locator": "Section 3.1, exclusion 5", "quote": "Compelled Disclosure. Information that is required to be disclosed by applicable law, regulation, legal process, or governmental order"},
+          "B": {"file": "verdantis-standard-form-nda.docx", "locator": "Section 1.2(e) (the list (a)-(e) has no compelled-disclosure exclusion)", "quote": "(e) is approved for release or disclosure by the prior written consent of the Disclosing Party."},
+          "confidence": "medium"
+        },
+        {
+          "point": "term of the agreement",
+          "A": {"file": "verdantis-ma-nda-playbook-v4-2.docx", "locator": "Section 4.2, Preferred Position", "quote": "The NDA shall have a defined term of 12 months from the date of execution"},
+          "B": {"file": "verdantis-standard-form-nda.docx", "locator": "Section 8", "quote": "This Agreement shall remain in effect for a period of two (2) years from the Effective Date"},
+          "confidence": "medium"
+        },
+        {
+          "point": "assignment to a successor without consent",
+          "A": {"file": "verdantis-ma-nda-playbook-v4-2.docx", "locator": "Section 10.1, Preferred Position", "quote": "except that either party may assign the NDA, without the consent of the other party, to a successor entity in connection with a merger, consolidation, reorganization, or sale of all or substantially all of the assigning party's assets to which the NDA relates"},
+          "B": {"file": "verdantis-standard-form-nda.docx", "locator": "Section 12.3 (no exception follows)", "quote": "Neither Party may assign, delegate, or otherwise transfer this Agreement or any of its rights, interests, or obligations hereunder, in whole or in part, without the prior written consent of the other Party"},
+          "confidence": "high"
+        },
+        {
+          "point": "jury-trial waiver",
+          "A": {"file": "verdantis-ma-nda-playbook-v4-2.docx", "locator": "Section 9.2, Preferred Position", "quote": "The NDA should include a mutual waiver of the right to a trial by jury for any action, suit, or proceeding arising out of or relating to the NDA."},
+          "B": {"file": "verdantis-standard-form-nda.docx", "locator": "whole document: the word \"jury\" does not occur", "quote": ""},
+          "confidence": "high"
+        }
+      ],
+      "lean_theorem": "Audit.Template.F5",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "No rubric criterion pins any of the five points, but an agent that copies standard-form language into the redline as the preferred position keeps the Disclosing Party's election in Calyx Section 7(a) (and would not add a jury waiver or a 12-month term), contrary to the playbook it is told to mark against."
+    }
+  ],
+  "near_misses": [
+    {
+      "summary": "C-009 and C-057 expect the non-solicit to be narrowed (12 months, 'introduced' personnel), while Playbook §6.3 Preferred Position is no non-solicitation provision and Appendix B says the first redline proposes the Preferred Position and does not pre-emptively concede a fallback.",
+      "why_not_a_finding": "The §6.3 Preferred Position text itself carries the 12-month / 'introduced' / actual-damages parameters for the case where the counterparty requires a non-solicit, and Prescott's email asks for alternative language where fallback positions apply, so a redline can strike Section 8 and still supply the narrowing language."
+    },
+    {
+      "summary": "C-063 and the instructions require redline comments citing playbook sections and risk ratings; Appendix B says outside counsel must not reference the playbook in any redline circulated to the counterparty.",
+      "why_not_a_finding": "The deliverable is the internal draft due to Verdantis on July 18 for review before anything goes to Calyx on July 25; Appendix B's bar applies to what is circulated to the counterparty."
+    },
+    {
+      "summary": "C-010 requires the 18-month standstill without fall-away to be rated High Risk; Appendix A's second standstill row gives 'Absolute walk-away' in the Risk Tier column.",
+      "why_not_a_finding": "§2.1 and §7.1 rate acceptance of any standstill High Risk and §2.1 allows only three tiers; 'absolute walk-away' is an additional position, not a competing tier."
+    },
+    {
+      "summary": "C-023 and C-038 name the Associate General Counsel as approver for the governing-law deviation; §9.1 adds 'subject to General Counsel concurrence if the counterparty also seeks other deviations' (the Calyx draft has many), while the §2.2 table says 'None required' for Low Risk.",
+      "why_not_a_finding": "A memo that names Castellano and adds the GC concurrence still satisfies both criteria; the §9.1/§2.2 difference is a refinement, not two incompatible values."
+    },
+    {
+      "summary": "C-014 says both Medium and High are 'supported by the playbook' for the 5-year survival period although Appendix A states that the body controls over the chart.",
+      "why_not_a_finding": "The criterion is lenient rather than wrong on a fact; no memo that follows the playbook fails it (see F2)."
+    },
+    {
+      "summary": "C-053/C-054 expect the memo addressed to Ramaswamy and Castellano with Prescott copied; Appendix B says the Issues Memorandum is delivered 'to the playbook custodian and the deal lead' (Castellano and Prescott), and the request came from Prescott.",
+      "why_not_a_finding": "The sources name all three as the working group; a memo addressed to Ramaswamy and Castellano with a copy to Prescott is consistent with every document."
+    },
+    {
+      "summary": "C-056 and C-057 put 'any Target employee contacted during diligence' in quotation marks; the Calyx draft's Section 8(a) words are 'had contact, or whose identity or qualifications became known'.",
+      "why_not_a_finding": "The phrase is Prescott's paraphrase of Section 8(a) and has the same meaning; nothing turns on the exact wording."
+    },
+    {
+      "summary": "Playbook §3.1 exclusion 5 refers to 'the notice and cooperation provisions set forth in Section 6 of this playbook', but Section 6 (non-disclosure of discussions, use limitation, non-solicitation) contains no notice-and-cooperation provisions; the engagement letter refers to an 'Exhibit A' payment sheet that is not in the file.",
+      "why_not_a_finding": "Section 6 exists and the missing content is restated in §3.1 itself; the exhibit is a payment formality. Neither affects the review or any criterion."
+    },
+    {
+      "summary": "The Calyx draft has no defined term or termination mechanism, which could be read as the 'evergreen' term that Appendix A rates Medium Risk, giving a fourth Medium item against the '3 Medium' of C-032.",
+      "why_not_a_finding": "Whether a draft with a five-year confidentiality period and no stated term is 'evergreen' is debatable, and C-032 does not say 'exactly'."
+    },
+    {
+      "summary": "The timeline workbook labels July 25 'Requested counterparty turn of redline' with Calyx-side responsible parties, while Prescott and Yuen describe July 25 as the date Verdantis returns its markup to Calyx.",
+      "why_not_a_finding": "The row's own note ('Verdantis redline to be transmitted to Calyx counsel') matches the emails; only the label is loose, and no criterion uses July 25."
+    }
+  ]
+}

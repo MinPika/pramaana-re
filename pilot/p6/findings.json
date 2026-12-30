@@ -1,0 +1,449 @@
+{
+ "task": "contracts/commercial-vendor-customer/saas-api-subscription-counterparty-paper-review/scenario-03",
+ "examined": {
+  "criteria_total": 73,
+  "criteria_pinning_a_value": 65,
+  "stated_figures_recomputed": 422,
+  "cross_references_checked": 138
+ },
+ "examined_notes": "All 73 criteria were checked against the sources; 65 pin a number, rating, section citation or stated fact. Recomputed figures: 62 individual figures plus the 360 cells of the POC rolling-average column. Cross-references: section and appendix references inside the DLA (40), DPA (34), Playbook (35), plus the email (3), commercial memo (11), POC (1) and rubric (14).",
+ "findings": [
+  {
+   "id": "F1",
+   "type": "rubric_vs_documents",
+   "criteria": [
+    "C-009"
+   ],
+   "summary": "C-009 passes only a MEDIUM rating for the term and renewal structure, but the DLA's 180-day non-renewal notice exceeds the Playbook's 120-day Walk-Away threshold, which Playbook §17.1(a) rates High (and the 3-year initial term sits exactly on the 3-year Walk-Away threshold).",
+   "A": {
+    "file": "task.json",
+    "locator": "criteria C-009, match_criteria",
+    "quote": "PASS if the memo flags the term and renewal structure as a MEDIUM-risk deviation. FAIL if the risk rating is something other than MEDIUM."
+   },
+   "B": {
+    "file": "veridian-data-procurement-playbook-v4-2.docx",
+    "locator": "§1.3(b) Walk-Away",
+    "quote": "(b) A non-renewal notice period exceeding one hundred twenty (120) days."
+   },
+   "supporting": [
+    {
+     "file": "veridian-data-procurement-playbook-v4-2.docx",
+     "locator": "§17.1(a)",
+     "quote": "(a) High — The deviation meets or approaches a Walk-Away threshold defined in Sections 1 through 16 of this Playbook."
+    },
+    {
+     "file": "quantus-data-licensing-agreement-v2-1.docx",
+     "locator": "§5.2",
+     "quote": "unless either Party provides written notice of non-renewal to the other Party no later than one hundred eighty (180) calendar days prior to the expiration of the then-current Term"
+    },
+    {
+     "file": "engagement-email-from-rachel-tseng.eml",
+     "locator": "§V, Term structure",
+     "quote": "walk-away if initial term >3 years or non-renewal notice >120 days"
+    },
+    {
+     "file": "task.json",
+     "locator": "criteria C-051, match_criteria",
+     "quote": "High (walk-away/near-walk-away)"
+    }
+   ],
+   "lean_theorem": "Audit.F1_framework_memo_fails_C009 (title-only reading: Audit.F1b_initial_term_alone_is_not_medium, glue G_boundary)",
+   "glue": [
+    "G_term_includes_notice"
+   ],
+   "confidence": "medium",
+   "effect_on_agent": "A memo that rates per the Playbook framework (as the email and C-051 require) rates Term & Renewal High / Walk-Away and fails C-009; C-054's list of 12 Walk-Away triggers also leaves the notice period out."
+  },
+  {
+   "id": "F2",
+   "type": "rubric_vs_documents",
+   "criteria": [
+    "C-013",
+    "C-016"
+   ],
+   "summary": "C-013 and C-016 require the 5% escalator and the 1.5%/month late interest to be noted as at the Playbook Walk-Away boundary yet rated MEDIUM and LOW-to-MEDIUM (HIGH fails); Playbook §17.1(a) rates a deviation that meets or approaches a Walk-Away threshold High, and §2 has no Fallback, which §17.1(b) requires for Medium.",
+   "A": {
+    "file": "task.json",
+    "locator": "criteria C-013, match_criteria",
+    "quote": "PASS if the memo flags the 5% compounded annual escalator as a MEDIUM-risk deviation and notes it is at the Playbook Walk-Away boundary (>5% or uncapped). FAIL if not flagged or incorrectly rated."
+   },
+   "B": {
+    "file": "veridian-data-procurement-playbook-v4-2.docx",
+    "locator": "§17.1(a)",
+    "quote": "(a) High — The deviation meets or approaches a Walk-Away threshold defined in Sections 1 through 16 of this Playbook."
+   },
+   "supporting": [
+    {
+     "file": "task.json",
+     "locator": "criteria C-016, match_criteria",
+     "quote": "PASS if the memo flags the 1.5%/month (18% annualized) late-payment interest rate as a LOW-to-MEDIUM risk deviation and notes it is at the Playbook Walk-Away boundary (>1.5%/month). FAIL if not flagged or if the risk rating is significantly different (e.g., HIGH)."
+    },
+    {
+     "file": "veridian-data-procurement-playbook-v4-2.docx",
+     "locator": "§17.1(b)",
+     "quote": "(b) Medium — The deviation exceeds the Standard Position but does not meet a Walk-Away threshold, and a Fallback position is available within this Playbook."
+    },
+    {
+     "file": "veridian-data-procurement-playbook-v4-2.docx",
+     "locator": "§2.2(a)",
+     "quote": "(a) An annual escalator exceeding five percent (5%) per annum."
+    },
+    {
+     "file": "veridian-data-procurement-playbook-v4-2.docx",
+     "locator": "§2.4(a)",
+     "quote": "(a) A late-payment interest rate exceeding one and one-half percent (1.5%) per month"
+    },
+    {
+     "file": "engagement-email-from-rachel-tseng.eml",
+     "locator": "§III(b)",
+     "quote": "**High** — walk-away or near-walk-away level"
+    },
+    {
+     "file": "engagement-email-from-rachel-tseng.eml",
+     "locator": "§V, Annual escalator",
+     "quote": "Walk-away if >5% or uncapped — this is right at the boundary."
+    }
+   ],
+   "lean_theorem": "Audit.F2_framework_memo_fails_C013_C016 (C-013 without glue: Audit.F2b_C013_medium_needs_a_fallback)",
+   "glue": [
+    "G_boundary"
+   ],
+   "confidence": "medium",
+   "effect_on_agent": "A memo that follows §17.1 literally rates both boundary terms High (near-walk-away) and fails C-013 and C-016; one that rates them Medium/Low departs from the framework C-051 checks."
+  },
+  {
+   "id": "F3",
+   "type": "rubric_vs_documents",
+   "criteria": [
+    "C-038"
+   ],
+   "summary": "C-038 passes only a LOW rating for the non-solicitation clause, but under Playbook §17.1(c) Low deviations may be accepted without escalation, while §13.2 requires escalation to keep any non-solicit and says one this broad (all employees, 24 months) should be rejected.",
+   "A": {
+    "file": "task.json",
+    "locator": "criteria C-038, match_criteria",
+    "quote": "FAIL if not flagged as LOW or removal not recommended."
+   },
+   "B": {
+    "file": "veridian-data-procurement-playbook-v4-2.docx",
+    "locator": "§13.2",
+    "quote": "If the counterparty insists on retaining a non-solicitation provision, the reviewer should escalate to the VP & Associate General Counsel — Technology Transactions for a case-specific determination."
+   },
+   "supporting": [
+    {
+     "file": "veridian-data-procurement-playbook-v4-2.docx",
+     "locator": "§17.1(c)",
+     "quote": "Low-rated deviations may be accepted by the reviewing attorney without escalation"
+    },
+    {
+     "file": "veridian-data-procurement-playbook-v4-2.docx",
+     "locator": "§13.2, last paragraph",
+     "quote": "Any broader restriction — including a restriction that applies to all employees of the counterparty, regardless of their role or access to confidential information — should be rejected."
+    },
+    {
+     "file": "quantus-data-licensing-agreement-v2-1.docx",
+     "locator": "§13.2",
+     "quote": "The restrictions set forth in Section 13.1 apply to all employees of either Party, without limitation"
+    }
+   ],
+   "lean_theorem": "Audit.F3_framework_memo_fails_C038",
+   "glue": [],
+   "confidence": "low",
+   "effect_on_agent": "A memo that rates the clause Medium (negotiate; VP approval needed for any exception) on the Playbook's own definitions fails C-038."
+  },
+  {
+   "id": "F4",
+   "type": "rubric_internal",
+   "criteria": [
+    "C-054"
+   ],
+   "summary": "C-054's PASS clause needs all 12 listed Walk-Away items and its FAIL clause applies only below 10, so a memo labelling 10 or 11 of them satisfies neither clause.",
+   "A": {
+    "file": "task.json",
+    "locator": "criteria C-054, match_criteria, PASS clause",
+    "quote": "PASS if the memo explicitly identifies and labels as Walk-Away triggers at least the following 12 items"
+   },
+   "B": {
+    "file": "task.json",
+    "locator": "criteria C-054, match_criteria, FAIL clause",
+    "quote": "FAIL if fewer than 10 of these 12 are explicitly identified as Walk-Away triggers."
+   },
+   "lean_theorem": "Audit.F4_C054_no_verdict_for_10_or_11",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "The verdict for a memo that labels 10 or 11 of the 12 items is left to the grader, so the same deliverable can pass or fail."
+  },
+  {
+   "id": "F5",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The commercial memo's Year 7 fee at 5% ($3,380,000, 'over 40%') is the Year 8 fee; under DLA §6.2 Year 7 is $3,216,229.54 (34.0%), while the memo's 3% comparison in the next sentence ($2,866,000) is the true Year 7 figure.",
+   "A": {
+    "file": "commercial-context-memo-hollowell.docx",
+    "locator": "§5.2 Annual Escalator",
+    "quote": "a 5% compounded escalator would increase the annual fee to approximately $3,380,000 in Year 7 — an increase of over 40% from the Year 1 base"
+   },
+   "B": {
+    "file": "quantus-data-licensing-agreement-v2-1.docx",
+    "locator": "§6.2",
+    "quote": "Each subsequent year's Annual Fee shall be calculated by multiplying the immediately preceding year's Annual Fee by 1.05."
+   },
+   "lean_theorem": "Audit.F5_memo_year7_fee",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "A memo that repeats the figure in its escalator/TCV analysis overstates the 5%-vs-3% gap in Year 7 by about $164,000; no criterion pins it."
+  },
+  {
+   "id": "F6",
+   "type": "source_internal",
+   "criteria": [
+    "C-022",
+    "C-064"
+   ],
+   "summary": "Veridian's standard SLA Credit Schedule exists in two versions with different tiers: Playbook Appendix B (accuracy 90–92% → 5%; uptime 95–98% → 20%, <95% → 30%) and the workbook (accuracy 88–91.99% → 7.5%; uptime <98% → 25%).",
+   "A": {
+    "file": "veridian-data-procurement-playbook-v4-2.docx",
+    "locator": "Appendix B(b) Accuracy Credits",
+    "quote": "≥ 90.0% but < 92.0% | 5%"
+   },
+   "B": {
+    "file": "veridian-standard-sla-credit-schedule.xlsx",
+    "locator": "sheet 'Data Accuracy SLA', row 4 (Tier 2 — Minor Shortfall, 88.00%–91.99%), D4",
+    "quote": "7.5%"
+   },
+   "supporting": [
+    {
+     "file": "veridian-data-procurement-playbook-v4-2.docx",
+     "locator": "Appendix B",
+     "quote": "This Appendix B sets forth the standard SLA Credit Schedule to be attached to each DLA."
+    },
+    {
+     "file": "veridian-data-procurement-playbook-v4-2.docx",
+     "locator": "§7.1(c)",
+     "quote": "The SLA Credit Schedule should conform to the template at Appendix B."
+    },
+    {
+     "file": "veridian-data-procurement-playbook-v4-2.docx",
+     "locator": "Appendix B(a) Uptime Credits",
+     "quote": "≥ 95.0% but < 98.0% | 20%"
+    },
+    {
+     "file": "veridian-standard-sla-credit-schedule.xlsx",
+     "locator": "sheet 'Uptime SLA', row 6 (Tier 4 — Critical Breach, 0.00%–97.99%), D6",
+     "quote": "25%"
+    }
+   ],
+   "lean_theorem": "Audit.F6_two_standard_sla_schedules",
+   "glue": [
+    "G_workbook_standard"
+   ],
+   "confidence": "medium",
+   "effect_on_agent": "The redline must pick one schedule: at the POC's 91.8% visit-attribution accuracy the credit is 5% under Appendix B and 7.5% under the workbook; C-022 and C-064 do not pin tier values, so either passes."
+  },
+  {
+   "id": "F7",
+   "type": "source_internal",
+   "criteria": [
+    "C-040",
+    "C-072"
+   ],
+   "summary": "The commercial memo says the Playbook requires $5 million per occurrence for each insurance line; the Playbook requires $10,000,000 aggregate for cyber/tech E&O, which is the figure C-040 and C-072 grade.",
+   "A": {
+    "file": "commercial-context-memo-hollowell.docx",
+    "locator": "§6, Insurance Requirements",
+    "quote": "our standard Playbook requires minimum coverage levels of $5 million per occurrence for each line"
+   },
+   "B": {
+    "file": "veridian-data-procurement-playbook-v4-2.docx",
+    "locator": "§14.1(b)",
+    "quote": "(b) Cyber Liability / Technology Errors & Omissions (Tech E&O): Not less than Ten Million Dollars ($10,000,000) in the aggregate."
+   },
+   "lean_theorem": "Audit.F7_memo_misstates_playbook_insurance",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "A memo or redline that takes the cyber/tech E&O minimum from the commercial memo ($5M) fails C-040 and C-072."
+  },
+  {
+   "id": "F8",
+   "type": "source_internal",
+   "criteria": [
+    "C-049"
+   ],
+   "summary": "Playbook Appendix A says the DPA template makes the licensor give Veridian notice of new sub-processors with 15 business days to object; the template's §§6.1–6.4 put the notice, flow-down and liability on Veridian with the objection right in the Data Supplier (30 days), and §6.5 gives no objection right.",
+   "A": {
+    "file": "veridian-data-procurement-playbook-v4-2.docx",
+    "locator": "Appendix A(f) Sub-Processor Controls",
+    "quote": "Licensor shall (i) provide Veridian with prior written notice of any new sub-processor, providing at least fifteen (15) business days for Veridian to review and object to the proposed sub-processor engagement"
+   },
+   "B": {
+    "file": "veridian-standard-form-dpa.docx",
+    "locator": "§6.2",
+    "quote": "Veridian shall provide Data Supplier with written notice (which may be delivered by email to the contact designated in the Master Agreement) at least thirty (30) days prior to engaging any new Sub-processor or replacing an existing Sub-processor"
+   },
+   "supporting": [
+    {
+     "file": "veridian-standard-form-dpa.docx",
+     "locator": "header",
+     "quote": "Referenced in Appendix A, Data Procurement Playbook v4.2"
+    },
+    {
+     "file": "veridian-standard-form-dpa.docx",
+     "locator": "§6.1",
+     "quote": "Data Supplier may object to the engagement of a new Sub-processor"
+    },
+    {
+     "file": "engagement-email-from-rachel-tseng.eml",
+     "locator": "§IV.3",
+     "quote": "including our 72-hour breach notification requirement, semi-annual Privacy Compliance Certificate, and sub-processor controls"
+    }
+   ],
+   "lean_theorem": "Audit.F8_dpa_subprocessor_control_differs",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "Attaching the template unchanged does not give Veridian the sub-processor controls over Quantus that the email and Playbook §6.3 expect, and a memo that describes the DPA's sub-processor section from the Playbook summary misdescribes the template."
+  },
+  {
+   "id": "F9",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The POC workbook counts 91 delivery days and a 15-day January, but its stated period (January 15 – April 14, 2025, '90-Day') and its own daily rows give 90 days with 17 in January.",
+   "A": {
+    "file": "quantus-poc-summary-report.xlsx",
+    "locator": "sheet 'Cover', B3 (Evaluation Period)",
+    "quote": "January 15, 2025 – April 14, 2025"
+   },
+   "B": {
+    "file": "quantus-poc-summary-report.xlsx",
+    "locator": "sheet 'Panel Coverage', F361",
+    "quote": "POC Day 91 — final day"
+   },
+   "supporting": [
+    {
+     "file": "quantus-poc-summary-report.xlsx",
+     "locator": "sheet 'Cover', B2",
+     "quote": "90-Day Proof-of-Concept Summary Report"
+    },
+    {
+     "file": "quantus-poc-summary-report.xlsx",
+     "locator": "sheet 'Panel Coverage', F70",
+     "quote": "January partial month (15 days)"
+    },
+    {
+     "file": "quantus-poc-summary-report.xlsx",
+     "locator": "sheet 'Data Quality Metrics', C10",
+     "quote": "95th percentile delivery latency across all 91 delivery days"
+    },
+    {
+     "file": "quantus-poc-summary-report.xlsx",
+     "locator": "sheet 'Data Quality Metrics', I11",
+     "quote": "5 partial files out of 91 delivery days"
+    }
+   ],
+   "lean_theorem": "Audit.F9_poc_day_count",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "None on any criterion; it weakens the per-day statistics (P95 latency, file completeness) a memo might cite from the POC."
+  },
+  {
+   "id": "F10",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The POC report is dated April 21, 2025 but reviews DLA Draft v2.1 dated June 9, 2025 and cites the KPL matter and June 25, 2025 deadline that arose with the June 11, 2025 engagement.",
+   "A": {
+    "file": "quantus-poc-summary-report.xlsx",
+    "locator": "sheet 'Cover', B7 (Report Date)",
+    "quote": "April 21, 2025"
+   },
+   "B": {
+    "file": "quantus-poc-summary-report.xlsx",
+    "locator": "sheet 'Cover', B10 (Quantus DLA Draft Version Under Review)",
+    "quote": "v2.1 (dated June 9, 2025)"
+   },
+   "supporting": [
+    {
+     "file": "quantus-poc-summary-report.xlsx",
+     "locator": "sheet 'Recommendation', B11",
+     "quote": "Rachel Tseng / KPL to complete playbook deviation review and redline of Quantus DLA Draft v2.1 by June 25, 2025."
+    },
+    {
+     "file": "engagement-email-from-rachel-tseng.eml",
+     "locator": "header",
+     "quote": "Date: Wed, 11 Jun 2025 09:42:00 -0400"
+    }
+   ],
+   "lean_theorem": "Audit.F10_poc_report_predates_its_subject",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "None on any criterion; a memo citing the POC by date carries an impossible date sequence."
+  },
+  {
+   "id": "F11",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The POC '7-Day Rolling Average' column is not the rolling average of the daily column: e.g. Tier 1 on 2025-01-26 states 27,874,000 while every 7-day window containing that day averages above 28,090,000 (310 of 360 cells differ from a trailing 7-day mean by more than rounding).",
+   "A": {
+    "file": "quantus-poc-summary-report.xlsx",
+    "locator": "sheet 'Panel Coverage', D46 (2025-01-26, Tier 1; D1 = '7-Day Rolling Average')",
+    "quote": "27874000"
+   },
+   "B": {
+    "file": "quantus-poc-summary-report.xlsx",
+    "locator": "sheet 'Panel Coverage', C46 (2025-01-26, Tier 1; with C22, C26, …, C71 for 2025-01-20 … 2025-02-01)",
+    "quote": "26900000"
+   },
+   "lean_theorem": "Audit.F11_rolling_average_not_reproducible",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "None on any criterion; the column is not used by the instructions or the rubric."
+  }
+ ],
+ "near_misses": [
+  {
+   "summary": "C-054 is titled 'all 12 Walk-Away triggers', but under Playbook §17.3 the DLA trips more (the 180-day notice under §1.3(b); the email also calls the privacy/DPA gaps Walk-Away).",
+   "why_not_a_finding": "The PASS clause says 'at least the following 12', so a memo that lists more still passes; the omission matters only through F1."
+  },
+  {
+   "summary": "Playbook §2.2(a): '$1,000,000 would grow to approximately $1,276,000 by Year 5' is the Year 6 fee under the Playbook's own Year-1-fixed convention (Year 5 = $1,215,506.25).",
+   "why_not_a_finding": "'by Year 5' can be read as after five escalations; computed in Lean (Audit.playbook_year5_example) but not asserted as a conflict."
+  },
+  {
+   "summary": "The email's example citation 'Playbook §4.3(b)' points to a subsection that does not exist (§4.3 Guidance Notes has no lettered paragraphs).",
+   "why_not_a_finding": "It is an 'e.g.' illustration of citation format, not a reference the deliverable depends on."
+  },
+  {
+   "summary": "The email twice says Derek Hollowell is 'cc'd' but the Cc header lists only Priya Nagarajan.",
+   "why_not_a_finding": "Immaterial to the deliverables and the rubric."
+  },
+  {
+   "summary": "The commercial memo §4.2 quotes DLA §3.2 as 'all derivatives, modifications, enhancements, and outputs created using, incorporating, or derived from the Licensed Data'; that wording is not in the DLA.",
+   "why_not_a_finding": "DLA §3.2 says the same thing in other words; no position changes."
+  },
+  {
+   "summary": "POC 'Daily File Completeness' 99.4% vs '5 partial files out of 91 delivery days' (94.5%), and '97.2% within T+24 hours' is not k/90 or k/91 for any k.",
+   "why_not_a_finding": "Both need the unstated assumption of exactly one file / one delivery per day."
+  },
+  {
+   "summary": "POC Competitor Comparison: Traverse 3-year TCV '~$9,100,000 (est.)' with a 'Fixed 3%' escalator on $2,900,000 computes to $8,963,610.",
+   "why_not_a_finding": "Labelled an estimate and off by 1.5%; not used by any criterion."
+  },
+  {
+   "summary": "Commercial memo: integration needs 'four to five months from contract execution'; POC: '6–8 engineering weeks from contract execution to production-ready ingestion'.",
+   "why_not_a_finding": "The memo's figure includes parallel-run validation, so the scopes differ."
+  },
+  {
+   "summary": "Playbook §6.1(d) wants the first Privacy Compliance Certificate within 30 days of the DLA effective date; DPA §11.3 has the first certificate cover the period to the end of the first semi-annual period.",
+   "why_not_a_finding": "Different timing rules that can coincide for some effective dates; no criterion pins the first-certificate date."
+  },
+  {
+   "summary": "DLA §2.2 expressly excludes sublicensing of derivative outputs while DLA §2.3, the email and the commercial memo call the agreement 'silent' on it.",
+   "why_not_a_finding": "Either way the clause is the same Playbook §4 deviation; no criterion turns on 'silent'."
+  },
+  {
+   "summary": "C-035 (confidentiality LOW-to-MEDIUM): Playbook §12.2(b) requires VP escalation for 2 years without a trade-secret carve-out, i.e. Medium.",
+   "why_not_a_finding": "The criterion accepts LOW, MEDIUM or LOW-to-MEDIUM, so a framework-faithful memo passes."
+  },
+  {
+   "summary": "Playbook §1.2(c) says notice periods exceeding 120 days 'approach the Walk-Away threshold' while §1.3(b) makes them a Walk-Away condition.",
+   "why_not_a_finding": "Both wordings give High under §17.1(a) ('meets or approaches')."
+  }
+ ]
+}

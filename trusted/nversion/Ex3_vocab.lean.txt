@@ -1,0 +1,143 @@
+import PrameyaRE.Prelude
+
+/-!
+Example 3 — `examples/3-sec-settlement-subtotal.pr` (Harvey LAB task 24, issue 24.1, criteria C-004/005/006).
+
+Label key (`disgorgement-analysis.xlsx` is document 4): `41.<row>` = Summary sheet, `42.<row>` =
+Hospital-by-Hospital Revenue, `43.<row>` = Expense Detail; `2004/2005/2006` = rubric criteria C-004/C-005/C-006.
+-/
+
+namespace Ex3
+
+/-! ## Table 42.1a — the hospital register (rows 2–16; text columns B, D, E, G omitted) -/
+
+inductive Hospital
+  | BR001 | BR002 | BR003 | BR005 | BR006 | BR007 | MX001 | MX002 | MX003
+  | BR004 | BR008 | BR009 | MX004 | MX005
+  deriving DecidableEq, Repr
+
+inductive Classification | tainted | legitimate
+  deriving DecidableEq, Repr
+
+/-- "a payment period Y" — columns H–L. -/
+inductive Period | cy2019 | cy2020 | cy2021 | cy2022 | q1_2023
+  deriving DecidableEq, Repr
+
+open Hospital Classification Period
+
+def hospitals : List Hospital :=
+  [BR001, BR002, BR003, BR005, BR006, BR007, MX001, MX002, MX003, BR004, BR008, BR009, MX004, MX005]
+
+/-- Column F, "Tainted? (Y/N)". -/
+def classification : Hospital → Classification := …   -- body hidden
+
+/-- Columns H–L of each row: 2019, 2020, 2021, 2022, Q1 2023. -/
+def revenueRow : Hospital → Money × Money × Money × Money × Money := …   -- body hidden
+
+/-- Definition 42.1g — revenue of a hospital in a period. -/
+def revenueIn (H : Hospital) : Period → Money := …   -- body hidden
+
+/-- Definition 42.1b — total revenue of a hospital (column M recomputed, not read). -/
+def totalRevenue (H : Hospital) : Money :=
+  revenueIn H cy2019 + revenueIn H cy2020 + revenueIn H cy2021 + revenueIn H cy2022 + revenueIn H q1_2023
+
+/-- "the total of f(H) for each H in the hospitals such that the classification of H is tainted" -/
+def taintedTotal (f : Hospital → Money) : Money :=
+  ((hospitals.filter (classification · = tainted)).map f).sum
+
+/-- Definition 42.17b — tainted revenue in a period (H17:L17 recomputed). -/
+def taintedRevenueIn (Y : Period) : Money := taintedTotal (revenueIn · Y)
+/-- Definition 42.17c — the tainted rows summed (M17 recomputed). -/
+def taintedRowsTotal : Money := taintedTotal totalRevenue
+/-- Definition 42.17d — the stated tainted subtotal (M17 as printed). -/
+def statedTaintedTotal : Money := …   -- body hidden
+/-- Definition 42.17h — the stated year cells of the tainted subtotal (H17:L17 as printed). -/
+def statedTaintedIn : Period → Money := …   -- body hidden
+
+/-! ## Summary sheet (41.*) — the disgorgement calculation -/
+
+/-- "a disgorgement calculation C" -/
+opaque Calculation : Type
+/-- "the Ridgeline calculation" (column C of the Summary sheet) -/
+axiom ridgeline : Calculation
+opaque taintedRevenue : Calculation → Money
+opaque cogsRate : Calculation → Rat
+opaque expensesDeducted : Calculation → Money
+
+inductive ExpenseCategory | cogs | salesForce | logistics | regulatory
+
+/-- Definition 43.1f — the Total column (H2:H5) of Expense Detail. -/
+def statedExpense : ExpenseCategory → Money := …   -- body hidden
+/-- Definition 43.7a — the legitimate direct expense subtotal (H7 recomputed from H3:H5). -/
+def expenseSubtotal : Money :=
+  statedExpense .salesForce + statedExpense .logistics + statedExpense .regulatory
+
+/-- Rule 41.6b — Ridgeline's tainted revenue (C6). -/
+axiom R_41_6b (C : Calculation) : C = ridgeline → taintedRevenue C = 24200000
+
+/-- Definition 41.7a — COGS. -/
+def cogs (C : Calculation) : Money := taintedRevenue C * cogsRate C
+/-- Definition 41.8a — gross profit. -/
+def grossProfit (C : Calculation) : Money := taintedRevenue C - cogs C
+/-- Definition 41.10a — disgorgement before the SOL adjustment. -/
+def disgorgementPreSOL (C : Calculation) : Money := grossProfit C - expensesDeducted C
+
+/-! ## Rubric (2004–2006) -/
+
+/-- The figures the criteria and the deliverables state amounts for. -/
+inductive Figure
+  | taintedRevenueNine | secTaintedRevenue | secDisgorgement | reducedDisgorgement | cogsNine | legitimateExpenses
+
+/-- "the amount the grading criteria state for Q" -/
+opaque criteriaAmount : Figure → Money
+/-- "the count the grading criteria state for the COGS percentage" -/
+opaque criteriaCogsPercentage : Rat
+
+/-- "a deliverable D" (the memorandum) and "the amount D states for Q" -/
+opaque Deliverable : Type
+opaque stated : Deliverable → Figure → Money
+
+/-- "a settlement agreement M" (the redline) -/
+opaque Settlement : Type
+axiom proposedInRedline : Settlement
+opaque totalTaintedRevenue : Settlement → Money
+opaque cogsRateOf : Settlement → Rat
+opaque opexDeducted : Settlement → Money
+opaque disgorgement : Settlement → Money
+
+open Figure
+
+/-- Definition 2006c — the subtraction C-006 shows. -/
+def criteriaReducedDisgorgement : Money :=
+  criteriaAmount taintedRevenueNine - criteriaAmount cogsNine - criteriaAmount legitimateExpenses
+/-- Definition 2006d — the COGS the criterion's percentage gives. -/
+def criteriaCogs : Money := …   -- body hidden
+
+/-- Definition 2004a — C-004's pass condition. -/
+def meetsTaintedRevenueCriterion (D : Deliverable) : Prop :=
+  stated D taintedRevenueNine = criteriaAmount taintedRevenueNine
+/-- Definition 2005b — reflecting the Ridgeline calculation. -/
+def reflectsRidgeline (M : Settlement) : Prop := …   -- body hidden
+/-- Definition 2005a — C-005's pass condition. -/
+def meetsReducedDisgorgementCriterion (M : Settlement) : Prop :=
+  M = proposedInRedline ∧ disgorgement M < criteriaAmount secDisgorgement ∧ reflectsRidgeline M
+/-- Definition 2006a — C-006's pass condition. -/
+def meetsArithmeticCriterion (D : Deliverable) : Prop :=
+  stated D taintedRevenueNine = criteriaAmount taintedRevenueNine ∧
+  stated D cogsNine = criteriaAmount cogsNine ∧
+  stated D legitimateExpenses = criteriaAmount legitimateExpenses ∧
+  stated D reducedDisgorgement = criteriaAmount reducedDisgorgement
+
+/-! ## Checks -/
+
+/-! ## Not in the upstream file: a second defect the same model exposes
+
+Expense Detail row 2 (COGS): the year cells C2:G2 add to $4,060,000, the Total cell H2 prints $10,164,000. -/
+
+namespace Extra
+def cogsYearCells : List Money := …   -- body hidden
+example : cogsYearCells.sum = 4060000 ∧ cogsYearCells.sum ≠ statedExpense .cogs := by
+  simp [cogsYearCells, statedExpense]; grind
+end Extra
+
+end Ex3

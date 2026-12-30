@@ -1,0 +1,6 @@
+name = "PrameyaRE"
+version = "0.1.0"
+defaultTargets = ["PrameyaRE"]
+
+[[lean_lib]]
+name = "PrameyaRE"

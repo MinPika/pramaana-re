@@ -1,0 +1,225 @@
+{
+  "task": "contracts/real-estate/commercial-lease-counterparty-paper-review/scenario-02",
+  "examined": {
+    "criteria_total": 60,
+    "criteria_pinning_a_value": 58,
+    "stated_figures_recomputed": 238,
+    "cross_references_checked": 226
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "type": "rubric_vs_documents",
+      "criteria": ["C-023"],
+      "summary": "C-023 passes only if the assignment/sub-subletting restrictions (no reasonableness standard) are rated Medium, but Sublease §14.2 gives Sublandlord consent 'in Sublandlord's sole and absolute discretion' and Playbook §13.1, §13.5, Appendix C and §23.2(a)(ii) all class that as High (only the missing affiliate exception is Medium).",
+      "A": {
+        "file": "caskwell-sublease-playbook-v4-2.docx",
+        "locator": "§13.1 (repeated in §13.5 and Appendix C row '§13.5 — Assignment | Prohibition without reasonableness qualifier | High')",
+        "quote": "Any provision granting the sublandlord sole and absolute discretion over assignment or sub-subletting by Caskwell is unacceptable and constitutes a High-risk deviation."
+      },
+      "B": {
+        "file": "task.json",
+        "locator": "criteria C-023, match_criteria",
+        "quote": "PASS if the memo identifies the assignment/sub-subletting restrictions (Sublease §14: no reasonableness standard, no affiliate transfer carve-out) as a deviation from Playbook §13 (consent not unreasonably withheld, pre-approved affiliate transfers) and rates it Medium risk. FAIL if not identified or incorrectly rated."
+      },
+      "lean_theorem": "Audit.assignment_rating_fails_C023",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "A memo that applies the Playbook rates the consent-standard deviation High and fails C-023; only a memo that under-rates it (as the broker sheet's summary line does) passes."
+    },
+    {
+      "id": "F2",
+      "type": "rubric_vs_documents",
+      "criteria": ["C-045"],
+      "summary": "C-045 (and both emails and the broker sheet) compute a Year 1 sublease profit of $4.50/RSF = $63,900 against a $38.00 Master Lease rent, but $38.00 is the Lease Year 1 (2019-20) rate; under Master Lease §4.2 the rate when the Sublease starts is $44.71 (then $45.94), above the $42.50 sublease rent, so the §17.3 excess is negative (-$37,204 in Year 1) in every month of the term and there is no Sublease Profit to share.",
+      "A": {
+        "file": "master-lease-excerpts.docx",
+        "locator": "Section 4.2 — Annual Escalations, rent table, Lease Year 7",
+        "quote": "| 7 | 6/1/2025 – 5/31/2026 | $44.71 |"
+      },
+      "B": {
+        "file": "task.json",
+        "locator": "criteria C-045, match_criteria",
+        "quote": "identifies the Year 1 sublease profit of approximately $4.50/RSF ($63,900/yr based on $42.50 sublease rent minus $38.00 Master Lease rent × 14,200 RSF)"
+      },
+      "lean_theorem": "Audit.no_sublease_profit_fails_C045",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "An agent that reads the Master Lease rent schedule reports no profit-share exposure and does not state the $63,900 figure C-045 looks for; an agent that copies the email figure passes while misstating the Master Lease."
+    },
+    {
+      "id": "F3",
+      "type": "source_internal",
+      "criteria": ["C-045"],
+      "summary": "Both emails (and broker sheet cells A8, A29) cite Master Lease §17.2 for the 50% profit share; in the excerpts §17.2 is Landlord Consent and profit sharing is §17.3, the section C-045 names.",
+      "A": {
+        "file": "master-lease-excerpts.docx",
+        "locator": "Section 17 headings",
+        "quote": "Section 17.3 — Profit Sharing"
+      },
+      "B": {
+        "file": "client-instruction-email-narasimhan.eml",
+        "locator": "Premises and Deal Summary, paragraph after the bullet list",
+        "quote": "Per Master Lease §17.2, the Master Landlord is entitled to 50% of sublease profit after transaction costs."
+      },
+      "lean_theorem": "Audit.profit_sharing_citation",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "A memo that repeats the partner's and client's citation points to §17.2 and can miss C-045, which expects §17.3."
+    },
+    {
+      "id": "F4",
+      "type": "source_internal",
+      "criteria": ["C-005", "C-007"],
+      "summary": "Playbook §7.1's rule (one month per year 'or portion thereof exceeding six months') gives 6 months for a 68-month term, while its own 68-month example says the 8-month part 'counts as a full year' yet prints 5; the rubric pins 5 and fails any other number.",
+      "A": {
+        "file": "caskwell-sublease-playbook-v4-2.docx",
+        "locator": "§7.1 Target Position, first sentence",
+        "quote": "one (1) full calendar month of base rent abatement for each year (or portion thereof exceeding six months) of the sublease term, rounded down to the nearest whole month."
+      },
+      "B": {
+        "file": "caskwell-sublease-playbook-v4-2.docx",
+        "locator": "§7.1, second illustrative bullet",
+        "quote": "A sublease term of 5 years and 8 months (68 months) yields a target of five (5) months of free rent (the partial year of 8 months exceeds 6 months, so it counts as a full year for purposes of the target, but the total is rounded down)."
+      },
+      "lean_theorem": "Audit.free_rent_rule_vs_example",
+      "glue": [],
+      "confidence": "medium",
+      "effect_on_agent": "A redline that applies the rule's text proposes 6 months and fails C-007 ('a different number of months'); the emails and broker sheet all follow the example's 5."
+    },
+    {
+      "id": "F5",
+      "type": "source_internal",
+      "criteria": ["C-023", "C-026", "C-044"],
+      "summary": "The broker's Variance Analysis contradicts itself: SNDA and Assignment/Subletting are 'High' in their rows (H17, H14) but listed under Medium in the summary (J25); 10 rows are High against a stated 8; Master Lease Incorporation and Surrender are in no summary list; 20 rows are rated and the summary counts 18.",
+      "A": {
+        "file": "rent-and-economics-summary.xlsx",
+        "locator": "sheet 'Variance Analysis', H17 (row A17 'SNDA Protection')",
+        "quote": "High"
+      },
+      "B": {
+        "file": "rent-and-economics-summary.xlsx",
+        "locator": "sheet 'Variance Analysis', J25 (row A25 'Medium Risk Items:')",
+        "quote": "Security Deposit, Controllable Expense Cap, CGL Insurance, Holdover, Assignment/Subletting, Casualty/Condemnation, SNDA, Early Access"
+      },
+      "lean_theorem": "Audit.variance_sheet_rows_vs_summary",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "An agent that takes ratings from the summary lines rates SNDA Medium and fails C-026/C-044; one that takes them from the rows rates Assignment High and fails C-023."
+    },
+    {
+      "id": "F6",
+      "type": "source_internal",
+      "criteria": ["C-036", "C-044"],
+      "summary": "The broker sheet rates full Master Lease incorporation Medium (H18) where Playbook §16.4 and Appendix C rate it High (as C-036/C-044 require); it also rates the non-monetary cure period High (H12) where Playbook §18.5 says Medium.",
+      "A": {
+        "file": "rent-and-economics-summary.xlsx",
+        "locator": "sheet 'Variance Analysis', H18 (row A18 'Master Lease Incorporation')",
+        "quote": "Medium"
+      },
+      "B": {
+        "file": "caskwell-sublease-playbook-v4-2.docx",
+        "locator": "§16.4 Deviations",
+        "quote": "Full incorporation of the master lease by reference without exclusion of sublandlord-specific obligations (as described in §16.2) is a High-risk deviation requiring General Counsel approval."
+      },
+      "lean_theorem": "Audit.broker_rating_fails_C036",
+      "glue": [],
+      "confidence": "high",
+      "effect_on_agent": "A memo that carries the broker's risk column into its matrix rates Master Lease incorporation Medium and fails C-036 and C-044."
+    },
+    {
+      "id": "F7",
+      "type": "source_internal",
+      "criteria": [],
+      "summary": "Both emails put aggregate sublease rent over the 68-month term at about $3,644,812; the Sublease §4.2.2 schedule adds to $3,620,186.45 with the free month ($3,670,478.12 without), and the broker sheet totals $3,620,186.43 and bases commissions on it, so the email figure matches neither (off by $24,625.55).",
+      "A": {
+        "file": "client-instruction-email-narasimhan.eml",
+        "locator": "Premises and Deal Summary, last line",
+        "quote": "Aggregate sublease rent over the 68-month term is estimated at approximately **$3,644,812**."
+      },
+      "B": {
+        "file": "rent-and-economics-summary.xlsx",
+        "locator": "sheet 'Proposed Terms', L21 (TOTALS, Net Annual Rent Payable)",
+        "quote": "$3,620,186.43"
+      },
+      "lean_theorem": "Audit.aggregate_rent_mismatch",
+      "glue": [],
+      "confidence": "medium",
+      "effect_on_agent": "No criterion pins the aggregate; a memo has to choose between two figures for the same quantity (and for the commission base)."
+    },
+    {
+      "id": "F8",
+      "type": "rubric_vs_documents",
+      "criteria": ["C-040"],
+      "summary": "C-040 wants the missing renewal option/ROFO noted as a 'Low-risk deviation' and classified Low, but Playbook §22.1 and §22.4 say its absence is not a deviation, and the §23.2 classes apply to deviations.",
+      "A": {
+        "file": "caskwell-sublease-playbook-v4-2.docx",
+        "locator": "§22.4 Deviations",
+        "quote": "The absence of a renewal option or ROFO is not a deviation under this Playbook"
+      },
+      "B": {
+        "file": "task.json",
+        "locator": "criteria C-040, title",
+        "quote": "Memo notes absence of renewal option/ROFO as Low-risk deviation"
+      },
+      "lean_theorem": "Audit.renewal_not_a_deviation_fails_C040",
+      "glue": ["G_only_deviations_are_rated"],
+      "confidence": "medium",
+      "effect_on_agent": "A memo that follows §22.4 records the item as a request to make, with no deviation rating, and risks C-040's 'classifies it as Low risk'."
+    },
+    {
+      "id": "F9",
+      "type": "source_internal",
+      "criteria": ["C-009", "C-021", "C-028", "C-038"],
+      "summary": "Playbook §23.2(a)(iv) classes as High any deviation that conflicts with a provision headed 'Required Position', yet the Deviations clauses of §8.5, §13.5 (affiliate), §17.4, §19.4 and §20.4 class conflicts with the Required Positions of §8.1, §13.2, §17.1, §19.1 and §20.1 as Medium; the rubric follows the section clauses (a lawyer would let the specific clause control, hence medium).",
+      "A": {
+        "file": "caskwell-sublease-playbook-v4-2.docx",
+        "locator": "§23.2(a)(iv)",
+        "quote": "The deviation conflicts with a mandatory provision of this Playbook that is expressly designated as a \"Required Position.\""
+      },
+      "B": {
+        "file": "caskwell-sublease-playbook-v4-2.docx",
+        "locator": "§8.5 Deviations (§8.1 is headed 'Maximum Amount — Required Position')",
+        "quote": "Any security deposit exceeding two (2) months' initial monthly base rent but not exceeding three (3) months is a Medium-risk deviation requiring approval by the VP of Workplace Operations or the General Counsel."
+      },
+      "lean_theorem": "Audit.framework_vs_section_ratings",
+      "glue": [],
+      "confidence": "medium",
+      "effect_on_agent": "An agent told to rate 'per Playbook §23' that applies the §23.2 criteria rates deposit, casualty, holdover and surrender High and fails C-009, C-021, C-028 and C-038 (Audit.framework_memo_fails_medium_criteria)."
+    }
+  ],
+  "near_misses": [
+    {
+      "summary": "C-034/C-035 treat the Sublease's $5,000,000 CGL per occurrence as exceeding the Playbook's $2,000,000 + $5,000,000 umbrella, but Sublease §12.1.1(a) lets the limit be met 'by a combination of primary and excess/umbrella liability policies', which the Playbook programme ($7M per occurrence combined) already does; the real excess is the $10M annual aggregate against $4M + $5M. Playbook §14.6's High trigger ('exceeding Five Million Dollars ($5,000,000) per occurrence (including the combined primary and umbrella/excess layers)') would also catch the Playbook's own programme.",
+      "why_not_a_finding": "§14.6 is ambiguously worded ('aggregate ... per occurrence'), both emails and the broker sheet read §12 as a $5M primary requirement, and a memo that flags it Medium and restructures to $2M + $5M passes both criteria."
+    },
+    {
+      "summary": "C-019 speaks of 'the absence of any consent contingency in Sublease §18', while §18.1 does make the Sublease 'contingent upon and subject to the prior written consent of the Master Landlord'.",
+      "why_not_a_finding": "The criterion's own parenthetical ('no outside date or termination right') limits the claim to what §18.3 and §18.4 in fact exclude."
+    },
+    {
+      "summary": "C-059 load factor: 14,200 / 12,430 = 1.14240 (14.24%) and 12,430 × 1.1425 = 14,201.275, against the 14.25% (1.1425) printed in the Sublease, floor plan, emails and broker sheet.",
+      "why_not_a_finding": "A difference of one in the fourth decimal on figures every document calls approximate; the documents agree with each other, which is what C-059 asks the memo to confirm."
+    },
+    {
+      "summary": "Early access: Playbook §4.4 requires the early access period to start no later than 15 calendar days before commencement (September 16, 2025); the client asks for September 22 (9 days), and the broker sheet gives the Playbook reference for early access as 'N/A'.",
+      "why_not_a_finding": "The client may ask for less than its Playbook standard, and a redline giving access from September 16 still gives access 'by September 22' (C-042)."
+    },
+    {
+      "summary": "Playbook §4.2 gives either party a termination right when consent is not delivered within 30 days and again when it is not received within 45 days; C-019/C-020 describe this as consent within 30 days and a termination right at 45.",
+      "why_not_a_finding": "Redundant drafting, not two values for one quantity; the rubric's paraphrase is compatible with it."
+    },
+    {
+      "summary": "Cent-level differences: broker sheet 'Playbook Targets' F18 prints $48.09 for $42.50 × 1.025^5 = $48.08; 'Master Lease Allocation' K15 is one cent above the running sum; Year 6 net rent is taken as 8 × monthly on one sheet and annual × 8/12 on the other; the Master Lease §4.2 table mixes rounding conventions by a cent.",
+      "why_not_a_finding": "Rounding only: all 168 derived workbook cells recompute to within five cents, and no criterion depends on the cents."
+    },
+    {
+      "summary": "Corbin's email says the client 'specifically flagged two concerns' (TI allowance and OpEx base year); Narasimhan's email lists six priority issues (a)–(f), all marked HIGH PRIORITY.",
+      "why_not_a_finding": "A loose summary by the partner; all six items appear elsewhere in his email and nothing in the rubric turns on the count."
+    },
+    {
+      "summary": "Broker sheet 'Variance Analysis' C2 cites Playbook §6.1 (maximum escalation) for initial base rent, which the Playbook treats in §5.1; C-051 counts the renewal option among '17 deviations' although §22.4 says it is not one.",
+      "why_not_a_finding": "The first is a miscitation on a row marked 'no deviation'; for the second the draft contains well over 17 Playbook deviations without the renewal item, so C-051 can still be met."
+    }
+  ]
+}

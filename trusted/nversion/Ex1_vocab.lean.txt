@@ -1,0 +1,172 @@
+import PrameyaRE.Prelude
+
+/-!
+Example 1 — `examples/1-csa-deviation-count.pr` (Harvey LAB task 3, issues 3.1 C-001 and 3.2 C-034).
+
+Label key: `Article 13.<sub><n>` = `meridian-draft-csa.docx`, Paragraph 13(<sub>), n-th atom; `Section 3xx` =
+`tnb-csa-playbook-v4-2.docx` (document 3): `302.5` = §2.5, `304.3<term><row>` = §4.3 escalation table, term
+a..o and row within the term, `3C.1` = Appendix C.1; `102.aa` = `credit-committee-approval.docx` (document 1);
+`6nn` = rubric criterion C-0nn. `304.3-d`, `304.3-x`, `304.3-y` are glue blocks attached to §4.3.
+-/
+
+namespace Ex1
+
+/-! ## Vocabulary (not printed in the excerpt; inferred from the noun phrases) -/
+
+/-- "a CSA K" -/
+opaque CSA : Type
+/-- "the Meridian draft CSA" -/
+axiom meridianDraft : CSA
+/-- "TNB" (Party B) and "the counterparty" (Party A). -/
+inductive Party | tnb | counterparty
+
+inductive EntityType
+  | hedgeFund | privateEquityFund | realEstateFund | fundOfFunds | managedAccountVehicle | otherPooledVehicle
+  | commercialBank | sovereign
+  deriving Inhabited
+inductive Collateral
+  | usdCash | eurCash | gbpCash | jpyCash | chfCash | otherNonUsdCash | agencyMBS | igCorporates | usTreasuries
+inductive Maturity | any | upTo1y | over1to5y | over5to10y
+inductive VAModel | soleTNB | disputingParty | rotating
+  deriving Inhabited
+inductive Frequency | daily | weekly
+  deriving Inhabited
+inductive ConsentStandard | notUnreasonablyWithheld | soleDiscretion
+  deriving Inhabited
+
+/-- The nineteen terms of the §4.3 escalation table. -/
+inductive Term
+  | eligibleCollateral | valuationPercentage | iaPartyA | iaPartyB | thresholdPartyA | thresholdPartyB | mta
+  | valuationAgent | valuationDate | settlementTiming | interestRate | rehypothecation | substNotice
+  | substConsent | disputeResolution | cureCSD | navDeclineATE | keyPersonATE | ratingStepDown
+
+/-- Risk ratings as an ordered scale; `none` is "not a rated deviation". -/
+inductive Rating | none | low | medium | high | critical
+  deriving DecidableEq, Inhabited
+def Rating.rank : Rating → Nat := …   -- body hidden
+instance : LE Rating := ⟨fun a b => a.rank ≤ b.rank⟩
+instance (a b : Rating) : Decidable (a ≤ b) := inferInstanceAs (Decidable (a.rank ≤ b.rank))
+
+opaque governedByCCApproval : CSA → Prop
+opaque entityType : Party → CSA → EntityType
+opaque isSpvOrFeeder : Party → CSA → Prop
+opaque eligible : Collateral → Party → CSA → Prop
+opaque valuationPct : Collateral → Maturity → Party → CSA → Rat
+opaque independentAmount : Party → CSA → Money
+opaque threshold : Party → CSA → Money
+opaque minimumTransferAmount : Party → CSA → Money
+opaque eachPartyOwnValuationAgent : CSA → Prop
+opaque valuationAgentModel : CSA → VAModel
+opaque valuationFrequency : CSA → Frequency
+opaque cashSettlementDays : CSA → Nat
+opaque securitiesSettlementDays : CSA → Nat
+opaque interestSpreadBps : CSA → Nat
+opaque grantsRightOfUse : CSA → Party → Prop
+opaque substitutionNoticeDays : CSA → Nat
+opaque consentStandard : CSA → ConsentStandard
+opaque appliesVAFigurePending : CSA → Prop
+opaque cureDays : CSA → Nat
+opaque includesQuarterlyNAV : CSA → Prop
+opaque includesExecutionDateNAV : CSA → Prop
+opaque weakensNAV : CSA → Prop
+opaque includesKeyPerson : CSA → Prop
+opaque weakensKeyPerson : CSA → Prop
+opaque includesRatingAdjustment : CSA → Prop
+opaque altersRatingAdjustment : CSA → Prop
+
+/-- "the risk rating of the deviation on the T term in K" -/
+opaque riskRating : CSA → Term → Rating
+/-- "K deviates from the Standard Position on T" -/
+opaque deviates : CSA → Term → Prop
+
+/-- "a review memo M" -/
+opaque ReviewMemo : Type
+/-- "the risk rating M assigns to the deviation on T" -/
+opaque memoRating : ReviewMemo → Term → Rating
+/-- "M flags the substitution rights deviation as R" -/
+opaque flagsSubstitutionRightsAs : ReviewMemo → Rating → Prop
+opaque catalogsEachTableDeviation : ReviewMemo → CSA → Prop
+opaque catalogsEachTermDistinctly : ReviewMemo → Prop
+opaque catalogsSubstitutionAsOne : ReviewMemo → Prop
+opaque numCataloged : ReviewMemo → Nat
+opaque numDistinct : ReviewMemo → Nat
+
+open Party Term Rating
+
+/-! ## The draft: Paragraph 13 of the Meridian CSA
+
+`subject to Article 13.0` scopes each election to the annex it is made in; here that is "K is the Meridian
+draft CSA" (the given every scenario supplies). -/
+
+def Article_13_0 (K : CSA) : Prop := K = meridianDraft
+
+/-- Article 13.m.i2 — five Local Business Days. -/
+axiom R_13_m_i2 (K : CSA) : Article_13_0 K → substitutionNoticeDays K = 5
+
+/-! ## The Playbook and the Credit Committee approval -/
+
+/-- Definition 3C.1a — pooled investment vehicles. -/
+def isPooledVehicle (X : Party) (K : CSA) : Prop :=
+  entityType X K = .hedgeFund ∨ entityType X K = .privateEquityFund ∨ entityType X K = .realEstateFund ∨
+  entityType X K = .fundOfFunds ∨ entityType X K = .managedAccountVehicle ∨ entityType X K = .otherPooledVehicle
+/-- Definition 3C.1c — Fund Counterparties. -/
+def isFundCounterparty (X : Party) (K : CSA) : Prop :=
+  X = counterparty ∧ (isPooledVehicle X K ∨ isSpvOrFeeder X K)
+
+/-- Definition 304.3a1 — adding non-USD cash, agency MBS or corporates. -/
+def addsNonStandardCollateral (K : CSA) : Prop :=
+  eligible .eurCash counterparty K ∨ eligible .gbpCash counterparty K ∨ eligible .jpyCash counterparty K ∨
+  eligible .chfCash counterparty K ∨ eligible .otherNonUsdCash counterparty K ∨
+  eligible .agencyMBS counterparty K ∨ eligible .igCorporates counterparty K
+/-- Section 304.3a2 — Eligible Collateral: Critical. -/
+axiom R_304_3a2 (K : CSA) : addsNonStandardCollateral K → riskRating K eligibleCollateral = critical
+
+/-- Section 304.3-d — a rated deviation is a deviation. -/
+axiom R_304_3_d (K : CSA) (T : Term) : low ≤ riskRating K T → deviates K T
+
+/-- Definition 304.3b1 — below the Standard Haircut Grid. -/
+def belowHaircutGrid (X : Party) (K : CSA) : Prop := …   -- body hidden
+
+/-- Definition 302.5b — the Party-B Threshold at the Standard Position. -/
+def meetsStandardPartyBThreshold (K : CSA) : Prop := …   -- body hidden
+/-- Section 302.5d — a Party-B Threshold off the Standard Position is a deviation. -/
+axiom R_302_5d (K : CSA) : ¬ meetsStandardPartyBThreshold K → deviates K thresholdPartyB
+
+/-- Definition 304.3n1 — removing or weakening the NAV Decline ATE. -/
+def removesOrWeakensNAV (K : CSA) : Prop :=
+  ¬ includesQuarterlyNAV K ∨ ¬ includesExecutionDateNAV K ∨ weakensNAV K
+/-- Definition 304.3n2 — removing or weakening the Key Person ATE. -/
+def removesOrWeakensKeyPerson (K : CSA) : Prop := ¬ includesKeyPerson K ∨ weakensKeyPerson K
+
+/-- Definition 304.3-x — the escalation table terms. -/
+def escalationTableTerms : List Term :=
+  [eligibleCollateral, valuationPercentage, iaPartyA, iaPartyB, thresholdPartyA, thresholdPartyB, mta,
+   valuationAgent, valuationDate, settlementTiming, interestRate, rehypothecation, substNotice, substConsent,
+   disputeResolution, cureCSD, navDeclineATE, keyPersonATE, ratingStepDown]
+
+open Classical in
+/-- Definition 304.3-y — deviations across the table. -/
+noncomputable def numTableDeviations (K : CSA) : Nat :=
+  (escalationTableTerms.filter fun T => decide (deviates K T)).length
+
+/-! ## The rubric -/
+
+/-- Definition 648b — the consistent rating. -/
+def ratesConsistently (M : ReviewMemo) (T : Term) (K : CSA) : Prop := memoRating M T = riskRating K T
+/-- Section 634a1 — the substitution rights deviation includes the notice period and the consent standard. -/
+axiom R_634a1 (M : ReviewMemo) (R : Rating) :
+    flagsSubstitutionRightsAs M R → memoRating M substNotice = R ∧ memoRating M substConsent = R
+/-- Definition 634a — C-034, the substitution rating. -/
+def meetsSubstitutionRatingCriterion (M : ReviewMemo) : Prop := flagsSubstitutionRightsAs M medium
+/-- Section 601d — every table deviation cataloged. -/
+axiom R_601d (M : ReviewMemo) (K : CSA) : catalogsEachTableDeviation M K → numCataloged M ≥ numTableDeviations K
+/-- Section 601e — each a distinct deviation. -/
+axiom R_601e (M : ReviewMemo) : catalogsEachTermDistinctly M → numDistinct M ≥ numCataloged M
+/-- Definition 601b — C-001, the exactly-18 deviation count. -/
+def meetsExactly18Criterion (M : ReviewMemo) : Prop := …   -- body hidden
+
+/-! ## Checks -/
+
+open Classical in
+
+end Ex1

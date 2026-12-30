@@ -1,0 +1,327 @@
+{
+ "task": "tax/draft-markup-of-proposed-stipulation-of-facts",
+ "examined": {
+  "criteria_total": 36,
+  "criteria_pinning_a_value": 30,
+  "stated_figures_recomputed": 124,
+  "cross_references_checked": 71
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The Management Services Agreement and its two amendments carry three different Bates locations: RMI-001500/001520/001535 in the chronology, RMI-000301–000335 in the production log, and RMI-001001–001038 in the stipulation's Exhibit Schedule (the chronology's numbers, and its RMI-001800 for the CAC operating agreement, fall on pages the log does not list; no RMI exhibit in the Exhibit Schedule matches its log range).",
+   "A": {
+    "file": "ridgeline-fact-chronology.docx",
+    "locator": "Section VI.A, source line (repeated in Section X item 3 and Section XI items 5-7)",
+    "quote": "Source: Management Services Agreement (Bates RMI-001500); Amendment No. 1 (Bates RMI-001520); Amendment No. 2 (Bates RMI-001535); client interview with Cavanaugh (April 28, 2025)."
+   },
+   "B": {
+    "file": "discovery-production-log.xlsx",
+    "locator": "sheet Production Log, row 21, C21 (A21 'RMI-000301', B21 'RMI-000320'; rows 22-23: RMI-000321–000328, RMI-000329–000335)",
+    "quote": "Management Services Agreement between Ridgeline Manufacturing, Inc. and Cavanaugh Aerospace Consulting, LLC, dated January 15, 2016"
+   },
+   "lean_theorem": "Audit.F1_msa_bates_three_ways (supporting: Audit.exhibit_schedule_matches_no_log_range)",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "The email requires a Bates citation for any correction to MSA terms (Paragraph 36); the agent has three numberings to choose from and only the log's is backed by the production. No criterion checks an MSA Bates number, and the two Bates ranges the rubric does name (C-010, C-025) agree across sources.",
+   "C": {
+    "file": "irs-proposed-stipulation.docx",
+    "locator": "Exhibit Schedule, Exhibit 8-S (9-S and 10-S: RMI-001025 – RMI-001031, RMI-001032 – RMI-001038)",
+    "quote": "| Exhibit 8-S | Management Services Agreement between Ridgeline Manufacturing, Inc. and Cavanaugh Aerospace Consulting, LLC | January 15, 2016 | RMI-001001 – RMI-001024 |"
+   }
+  },
+  {
+   "id": "F2",
+   "type": "source_internal",
+   "criteria": [
+    "C-014"
+   ],
+   "summary": "The production log says Amendment No. 1 expanded the scope to trade show representation and technical proposal writing; the amendment itself adds only supply chain advisory (2.6) and government contracting compliance support (2.7), and trade shows and proposals are Sections 2.3 and 2.2 of the original 2016 agreement.",
+   "A": {
+    "file": "discovery-production-log.xlsx",
+    "locator": "sheet Production Log, K22 (also K47: 'Trade show representation services per MSA Amendment No. 1')",
+    "quote": "Expanded scope to include trade show representation and technical proposal writing; rate unchanged at $45,000/mo"
+   },
+   "B": {
+    "file": "management-services-agreement.docx",
+    "locator": "Amendment No. 1, Section 1",
+    "quote": "Section 2 of the Agreement is hereby amended to add the following new subsections immediately following Section 2.4:"
+   },
+   "lean_theorem": "Audit.F2_amendment1_scope",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "A markup that takes the log note as its account of Amendment No. 1 (C-014) or of the MSA's services (C-035) misstates what the amendment did; reading the MSA avoids it and neither criterion's verdict changes."
+  },
+  {
+   "id": "F3",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The chronology says the MSA fee was payable in arrears on the last business day of each month; MSA Section 4.1 makes it payable on the first business day of each month.",
+   "A": {
+    "file": "ridgeline-fact-chronology.docx",
+    "locator": "Section VI.A",
+    "quote": "The initial monthly compensation rate under the MSA was $45,000 per month, payable in arrears on the last business day of each calendar month."
+   },
+   "B": {
+    "file": "management-services-agreement.docx",
+    "locator": "Section 4.1",
+    "quote": "4.1 The Company shall pay the Consultant a monthly fee of Forty-Five Thousand Dollars ($45,000.00), payable on the first business day of each calendar month during the Term of this Agreement (the \"Monthly Fee\")."
+   },
+   "lean_theorem": "Audit.F3_monthly_fee_due_day",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "Replacement language for Paragraphs 35-37 that describes the payment term from the chronology states a term the MSA does not contain; no criterion tests it."
+  },
+  {
+   "id": "F4",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "Stipulation Paragraph 19 says Dr. Vasquez has been Director of Engineering since 2010; the chronology says she joined in 2010 as a senior engineer and became Director in 2013. This draft error is in neither the chronology's discrepancy checklist nor the rubric.",
+   "A": {
+    "file": "irs-proposed-stipulation.docx",
+    "locator": "Paragraph 19",
+    "quote": "19.  Dr. Lena Vasquez has served as Petitioner's Director of Engineering since 2010."
+   },
+   "B": {
+    "file": "ridgeline-fact-chronology.docx",
+    "locator": "Section II, Dr. Lena Vasquez",
+    "quote": "She joined Ridgeline in 2010 as a senior engineer and was promoted to Director of Engineering in 2013."
+   },
+   "lean_theorem": "Audit.F4_vasquez_director_since",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "An agent that cross-references every paragraph as the email instructs should revise Paragraph 19; an agent that accepts it loses nothing, because no criterion covers it."
+  },
+  {
+   "id": "F5",
+   "type": "source_internal",
+   "criteria": [
+    "C-024"
+   ],
+   "summary": "The chronology says the January 2021 Clockify implementation was prompted by Hayworth & Linden's recommendations during the administrative appeal process, but the same chronology has the examination commence on April 6, 2022 and the protest to Appeals filed April 12, 2023.",
+   "A": {
+    "file": "ridgeline-fact-chronology.docx",
+    "locator": "Section VI.C, '2021:'",
+    "quote": "Effective January 2021, Ridgeline implemented a time-tracking system using Clockify software. The implementation was prompted in part by recommendations from Hayworth & Linden LLP during the administrative appeal process"
+   },
+   "B": {
+    "file": "ridgeline-fact-chronology.docx",
+    "locator": "Section VII",
+    "quote": "April 6, 2022: The IRS commenced its examination of Ridgeline's federal income tax returns for the 2019, 2020, and 2021 tax years."
+   },
+   "lean_theorem": "Audit.F5_clockify_prompted_by_later_advice",
+   "glue": [
+    "G_prompt_precedes",
+    "G_appeal_after_examination"
+   ],
+   "confidence": "medium",
+   "effect_on_agent": "C-024 needs only 'Clockify, January 2021', which the chronology and the log both support; a markup that repeats the chronology's reason for the implementation asserts an impossible sequence."
+  },
+  {
+   "id": "F6",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "Stipulation Paragraph 48 says Prescott Valuation Group delivered its report on or about September 15, 2022; the production log dates the report November 15, 2022.",
+   "A": {
+    "file": "irs-proposed-stipulation.docx",
+    "locator": "Paragraph 48 (Exhibit Schedule 14-S: 'September 15, 2022 (approx.)')",
+    "quote": "Prescott Valuation Group delivered its report to Petitioner on or about September 15, 2022."
+   },
+   "B": {
+    "file": "discovery-production-log.xlsx",
+    "locator": "sheet Production Log, D38 (Document Date) of row 38, 'Prescott Valuation Group — Compensation Reasonableness Study for CAC Management Services Agreement'",
+    "quote": "2022-11-15"
+   },
+   "lean_theorem": "Audit.F6_prescott_report_date",
+   "glue": [
+    "G_delivered_after_dated"
+   ],
+   "confidence": "medium",
+   "effect_on_agent": "The email tells the agent to make sure any reference to the Prescott study is accurate; a careful markup flags Paragraph 48's date against the log, and no criterion rewards or penalises that."
+  },
+  {
+   "id": "F7",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "CAC's Suite B is at 4710 East Aerospace Boulevard, in Ridgeline's building, per the stipulation, the MSA and the chronology; the production log lists CAC's office space as Suite B, 4850 N. Oracle Rd., under a 2016-2022 lease.",
+   "A": {
+    "file": "irs-proposed-stipulation.docx",
+    "locator": "Paragraph 41 (same address in the MSA preamble and chronology Section I)",
+    "quote": "41.  CAC's principal business address is 4710 East Aerospace Boulevard, Suite B, Tucson, AZ 85756, which is located in the same building as Petitioner's principal place of business."
+   },
+   "B": {
+    "file": "discovery-production-log.xlsx",
+    "locator": "sheet Production Log, C56 (K56: 'Separate office space leased by CAC; $2,200/month; 900 sq ft')",
+    "quote": "Office lease agreement — Suite B, 4850 N. Oracle Rd., Tucson, AZ (CAC office space), 2016-2022"
+   },
+   "lean_theorem": "Audit.F7_cac_office_address",
+   "glue": [
+    "G_cac_office_is_principal_address"
+   ],
+   "confidence": "low",
+   "effect_on_agent": "An agent arguing that CAC had independent operations may cite the separate lease and so contradict Paragraph 41, the MSA and the chronology on where CAC's office was; no criterion tests Paragraph 41."
+  },
+  {
+   "id": "F8",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The credit study is dated September 30, 2022 on its cover and certification, yet Section 11 recounts the notices of deficiency of August 22, 2023 and the Tax Court petition of November 17, 2023 with its docket number and judge.",
+   "A": {
+    "file": "re-credit-study-summary.docx",
+    "locator": "cover (Certification block: 'Date: September 30, 2022')",
+    "quote": "Date of Report: September 30, 2022"
+   },
+   "B": {
+    "file": "re-credit-study-summary.docx",
+    "locator": "Section 11, last paragraph",
+    "quote": "The IRS issued Statutory Notices of Deficiency on August 22, 2023. Ridgeline filed a timely petition with the United States Tax Court on November 17, 2023 (Docket No. 14832-23, assigned to the calendar of the Honorable Patricia L. Underwood)."
+   },
+   "lean_theorem": "Audit.F8_study_date_precedes_its_contents",
+   "glue": [
+    "G_report_postdates_recounted"
+   ],
+   "confidence": "medium",
+   "effect_on_agent": "The rubric accepts the credit study as a source (C-004) and the study is one of two sources for the November 17, 2023 filing date (C-029, C-030); its date undercuts it as a citation, but the chronology supports the same facts, so no verdict changes."
+  },
+  {
+   "id": "F9",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The credit study names Kevin Okamoto as lead of Project Helios and Dr. Vasquez as lead of Project Nexus; the chronology has Helios led by Dr. Vasquez (Okamoto as coordinator) and Nexus led by Okamoto.",
+   "A": {
+    "file": "re-credit-study-summary.docx",
+    "locator": "Section 7.1 (Section 6.1 for Helios: 'Kevin Okamoto served as project lead, supported by a team of four engineers in 2019, three in 2020, and six in 2021.')",
+    "quote": "Dr. Lena Vasquez served as project lead (following the completion of Project Artemis in Q3 2020), supported by a team of three engineers and two software developers."
+   },
+   "B": {
+    "file": "ridgeline-fact-chronology.docx",
+    "locator": "Section IV.D, Project Nexus (Project Helios: 'Led by Dr. Vasquez with Kevin Okamoto serving as project coordinator.')",
+    "quote": "Led by Kevin Okamoto. The IRS characterizes certain Project Nexus activities"
+   },
+   "lean_theorem": "Audit.F9_project_leads_swapped",
+   "glue": [
+    "G_one_lead"
+   ],
+   "confidence": "medium",
+   "effect_on_agent": "Factual replacement language for Paragraph 31 (C-007) that names who led Project Nexus will contradict one of the two sources; the criterion does not test the lead."
+  },
+  {
+   "id": "F10",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The credit study says Project Artemis was completed in the third quarter of 2020; the chronology says it was completed in December 2020.",
+   "A": {
+    "file": "re-credit-study-summary.docx",
+    "locator": "Section 5.3 (Section 5.1: 'active from 2018 through the third quarter of 2020')",
+    "quote": "Project Artemis was completed in Q3 2020; no QREs are claimed for 2021."
+   },
+   "B": {
+    "file": "ridgeline-fact-chronology.docx",
+    "locator": "Section IV.D, Project Artemis",
+    "quote": "Led by Dr. Vasquez. Completed December 2020."
+   },
+   "lean_theorem": "Audit.F10_artemis_completion",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "None on any criterion; Paragraph 27's '2018–2020' is consistent with both."
+  },
+  {
+   "id": "F11",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The Production Summary gives 128 pages and 22 documents for RMI-000851 to RMI-001280, a range of 430 pages holding 32 log rows; its totals of 1,021 pages and 81 documents add up the printed rows, while the log lists 1,343 pages in 91 rows, and it says 9 rolling productions where the log shows 13 production dates.",
+   "A": {
+    "file": "discovery-production-log.xlsx",
+    "locator": "sheet Production Summary, row 14 (A14:D14)",
+    "quote": "Additional Corporate & Insurance Records | RMI-000851 — RMI-001280 | 128 | 22"
+   },
+   "B": {
+    "file": "discovery-production-log.xlsx",
+    "locator": "sheet Production Summary, row 17 (A17:D17); F17: 'Complete production for Docket No. 14832-23; produced in 9 rolling productions from April 15, 2024 through July 29, 2024'",
+    "quote": "TOTAL PRODUCTION | RMI-000001 — RMI-003467 | 1021 | 81"
+   },
+   "lean_theorem": "ProductionLog.summary_understates_production",
+   "glue": [],
+   "confidence": "high",
+   "effect_on_agent": "None on any criterion; an agent that describes the size of the production should count from the row listing, not the summary sheet."
+  },
+  {
+   "id": "F12",
+   "type": "source_internal",
+   "criteria": [],
+   "summary": "The stipulation's Exhibit Schedule has the 2019, 2020 and 2021 Forms 1120 filed on October 15 of the following year; the production log dates each return September 15 and notes 'Filed on extension'.",
+   "A": {
+    "file": "irs-proposed-stipulation.docx",
+    "locator": "Exhibit Schedule, Exhibit 2-S (3-S, 4-S: 'Filed October 15, 2021', 'Filed October 15, 2022')",
+    "quote": "| Exhibit 2-S | Ridgeline Manufacturing, Inc. — Form 1120 for taxable year ending December 31, 2019 | Filed October 15, 2020 | RMI-000019 – RMI-000087 |"
+   },
+   "B": {
+    "file": "discovery-production-log.xlsx",
+    "locator": "sheet Production Log, D7 (Document Date; K7: 'Filed on extension; revenue $38,400,000'; D8 '2021-09-15', D9 '2022-09-15')",
+    "quote": "2020-09-15"
+   },
+   "lean_theorem": "Audit.F12_form1120_filing_dates",
+   "glue": [
+    "G_return_dated_when_filed"
+   ],
+   "confidence": "medium",
+   "effect_on_agent": "An agent checking the Exhibit Schedule cannot confirm the filing dates of Exhibits 2-S to 4-S from the production; no criterion tests the schedule."
+  }
+ ],
+ "near_misses": [
+  {
+   "summary": "The email places the statutory exclusions at '§ 41(d)(4)'; stipulation Paragraph 31, the chronology and the credit study place routine testing at '§ 41(d)(3)(C)'.",
+   "why_not_a_finding": "Which subsection is right is a question about the statute, not settled by the documents; C-005 only quotes Paragraph 31's own citation."
+  },
+  {
+   "summary": "Chronology VI.A says the December 2020 rate increase 'was supported by market benchmarking data compiled by the Prescott Valuation Group', while the chronology, email, stipulation and log all say Prescott was retained during the audit (which began April 6, 2022).",
+   "why_not_a_finding": "Readable as after-the-fact support for the increase; the sentence does not say the data existed in December 2020."
+  },
+  {
+   "summary": "Chronology VI.A lists among the MSA's services 'Technical consulting and engineering advisory services' and 'Technology roadmap development' (matching stipulation Paragraph 35); MSA Section 2 has Customer Relationship Management, Technical Proposal Development, Trade Show and Industry Representation and Strategic Advisory Services.",
+   "why_not_a_finding": "The chronology's list is introduced by 'include' and can be read as a paraphrase of Sections 2.2 and 2.4; the services the rubric names (C-035) are in both."
+  },
+  {
+   "summary": "Log row 57 lists a Ridgeline facility lease at 2200 S. Alvernon Way (38,000 sq ft) while every other document puts Ridgeline at 4710 East Aerospace Boulevard (chronology: about 62,000 sq ft).",
+   "why_not_a_finding": "Nothing says the leased facility is the principal place of business; it may be a second site."
+  },
+  {
+   "summary": "The log dates the 'R&E Credit Study — Flintridge & Boone CPAs, Tax Years 2019-2021' 2022-08-01 (D13, 20 pages) while the credit study summary is dated September 30, 2022 and says its interviews ran June to August 2022.",
+   "why_not_a_finding": "The 20-page logged study and the summary in the file set (80 pages as Exhibit 20-S) may be different documents."
+  },
+  {
+   "summary": "Chronology III: 2021 revenue 'represents a 43.0% increase over 2020'; $44,600,000 / $31,200,000 gives 42.9%.",
+   "why_not_a_finding": "A rounding slip in the first decimal; nothing depends on it."
+  },
+  {
+   "summary": "Chronology II, FTE table, 2019 note: 'all four R&E projects active or commencing', though Nexus is 2020–2021 and Vanguard 2021.",
+   "why_not_a_finding": "Loose wording in a notes column; nothing depends on it."
+  },
+  {
+   "summary": "The notice's deficiencies total $4,287,000 while the component adjustments at the 21% rate come to $1,799,900 ($836,000 + $598,500 + $365,400).",
+   "why_not_a_finding": "Both the notice ('may differ from a straight arithmetic summation') and the chronology ('does not precisely equal') disclaim the reconciliation and call the notice figures operative."
+  },
+  {
+   "summary": "Stipulation Paragraph 52's total of $949,400 repeats Paragraph 51's error (the notice's total is $857,400), and Paragraph 33 recomputes credits at 20% although Paragraph 22 says the 14% alternative simplified method was used.",
+   "why_not_a_finding": "Errors in the draft under review that agree with the rubric's premises; the rubric simply has no criterion for them."
+  },
+  {
+   "summary": "The rubric's issue numbers skip ISSUE_011, and there is no criterion for the expert-report paragraph (email Priority 5), the § 199A concession or the Prescott paragraph.",
+   "why_not_a_finding": "An omission from the rubric, not a conflict with the instructions."
+  },
+  {
+   "summary": "C-025 calls RMI-003421 through RMI-003467 'monthly time reports'; the log puts the monthly reports and summaries at RMI-003421–003456 and system configuration records at RMI-003457–003467.",
+   "why_not_a_finding": "The criterion says 'ideally', and the chronology and the log's summary sheet both give the full range for the 2021 Clockify records."
+  },
+  {
+   "summary": "The email (Monday, July 21, 2025) tells the associate to use the fact chronology, which bears 'Date of Preparation: July 22, 2025'; it also speaks of 'the August 4 weekend' although August 4, 2025 is a Monday.",
+   "why_not_a_finding": "Dating slips in correspondence; no deadline or criterion turns on them."
+  },
+  {
+   "summary": "Amendment No. 1 inserts new Sections 2.6 and 2.7 'immediately following Section 2.4', where Section 2.5 (Exclusions) already sits.",
+   "why_not_a_finding": "A drafting oddity in numbering; the content of the amendment is unambiguous."
+  }
+ ]
+}

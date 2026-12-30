@@ -1,0 +1,313 @@
+{
+ "Ex1.none": [],
+ "Ex1.low": [
+  "Low"
+ ],
+ "Ex1.medium": [
+  "Medium"
+ ],
+ "Ex1.high": [
+  "High"
+ ],
+ "Ex1.critical": [
+  "Critical"
+ ],
+ "Ex1.tnb": [
+  "Party B",
+  "TNB",
+  "Thurston National Bank",
+  "per party"
+ ],
+ "Ex1.counterparty": [
+  "Party A",
+  "Meridian",
+  "fund counterparty",
+  "Fund Counterparty",
+  "per party"
+ ],
+ "Ex1.hedgeFund": [
+  "hedge fund"
+ ],
+ "Ex1.privateEquityFund": [
+  "private equity fund"
+ ],
+ "Ex1.realEstateFund": [
+  "real estate fund"
+ ],
+ "Ex1.fundOfFunds": [
+  "fund of funds"
+ ],
+ "Ex1.managedAccountVehicle": [
+  "managed account vehicle"
+ ],
+ "Ex1.otherPooledVehicle": [
+  "any other pooled investment vehicle"
+ ],
+ "Ex1.commercialBank": [
+  "commercial bank"
+ ],
+ "Ex1.sovereign": [
+  "sovereign"
+ ],
+ "Ex1.usdCash": [
+  "USD Cash",
+  "Cash in United States Dollars (USD)",
+  "Cash (USD)"
+ ],
+ "Ex1.eurCash": [
+  "Cash in Euros (EUR)",
+  "Cash (EUR)",
+  "EUR"
+ ],
+ "Ex1.gbpCash": [
+  "GBP"
+ ],
+ "Ex1.jpyCash": [
+  "JPY"
+ ],
+ "Ex1.chfCash": [
+  "CHF"
+ ],
+ "Ex1.otherNonUsdCash": [
+  "any other currency",
+  "non-USD cash",
+  "Non-USD Cash"
+ ],
+ "Ex1.agencyMBS": [
+  "agency MBS",
+  "U.S. Agency MBS"
+ ],
+ "Ex1.igCorporates": [
+  "corporates",
+  "IG Corporate Bonds",
+  "Investment-Grade Corporate Bonds"
+ ],
+ "Ex1.usTreasuries": [
+  "U.S. Treasury Securities",
+  "U.S. Treasury Department",
+  "U.S. Treasuries"
+ ],
+ "Ex1.any": [
+  "N/A"
+ ],
+ "Ex1.upTo1y": [
+  "residual maturity ≤ 1 year"
+ ],
+ "Ex1.over1to5y": [
+  "residual maturity > 1 year and ≤ 5 years"
+ ],
+ "Ex1.over5to10y": [
+  "greater than five (5) years but not greater than ten (10) years",
+  "> 5 years to ≤ 10 years",
+  "residual maturity > 5 years and ≤ 10 years"
+ ],
+ "Ex1.soleTNB": [
+  "sole Valuation Agent"
+ ],
+ "Ex1.disputingParty": [
+  "Disputing Party model",
+  "\"Disputing Party\" model"
+ ],
+ "Ex1.rotating": [
+  "rotating agent",
+  "rotating Valuation Agent model"
+ ],
+ "Ex1.daily": [
+  "daily",
+  "Daily",
+  "Each Local Business Day"
+ ],
+ "Ex1.weekly": [
+  "weekly",
+  "each Wednesday"
+ ],
+ "Ex1.notUnreasonablyWithheld": [
+  "not be unreasonably withheld",
+  "not to be unreasonably withheld"
+ ],
+ "Ex1.soleDiscretion": [
+  "Sole discretion",
+  "sole discretion",
+  "sole and absolute discretion"
+ ],
+ "Ex1.eligibleCollateral": [
+  "Eligible Collateral"
+ ],
+ "Ex1.valuationPercentage": [
+  "Valuation Percentage"
+ ],
+ "Ex1.iaPartyA": [
+  "Independent Amount — Party A"
+ ],
+ "Ex1.iaPartyB": [
+  "Independent Amount — Party B"
+ ],
+ "Ex1.thresholdPartyA": [
+  "Threshold — Party A"
+ ],
+ "Ex1.thresholdPartyB": [
+  "Threshold — Party B"
+ ],
+ "Ex1.mta": [
+  "MTA",
+  "Minimum Transfer Amount"
+ ],
+ "Ex1.valuationAgent": [
+  "Valuation Agent"
+ ],
+ "Ex1.valuationDate": [
+  "Valuation Date"
+ ],
+ "Ex1.settlementTiming": [
+  "Settlement Timing"
+ ],
+ "Ex1.interestRate": [
+  "Interest Rate"
+ ],
+ "Ex1.rehypothecation": [
+  "Rehypothecation"
+ ],
+ "Ex1.substNotice": [
+  "Substitution — notice period",
+  "LBDs' notice"
+ ],
+ "Ex1.substConsent": [
+  "Substitution — consent standard",
+  "with consent in 'sole discretion'"
+ ],
+ "Ex1.disputeResolution": [
+  "Dispute Resolution"
+ ],
+ "Ex1.cureCSD": [
+  "Credit Support Default cure"
+ ],
+ "Ex1.navDeclineATE": [
+  "NAV Decline ATE"
+ ],
+ "Ex1.keyPersonATE": [
+  "Key Person ATE"
+ ],
+ "Ex1.ratingStepDown": [
+  "Rating step-down (Party B)",
+  "Rating step-down"
+ ],
+ "Ex2.cappedExclusion": [
+  "exclusion for \"immaterial\" or \"dormant\" subsidiaries",
+  "$25 million in the aggregate",
+  "Immaterial Subsidiary Exclusion"
+ ],
+ "Ex2.dormantProhibition": [
+  "prohibition on dormant subsidiary exclusions"
+ ],
+ "Ex3.BR001": [
+  "BR-001"
+ ],
+ "Ex3.BR002": [
+  "BR-002"
+ ],
+ "Ex3.BR003": [
+  "BR-003"
+ ],
+ "Ex3.BR004": [
+  "BR-004"
+ ],
+ "Ex3.BR005": [
+  "BR-005"
+ ],
+ "Ex3.BR006": [
+  "BR-006"
+ ],
+ "Ex3.BR007": [
+  "BR-007"
+ ],
+ "Ex3.BR008": [
+  "BR-008"
+ ],
+ "Ex3.BR009": [
+  "BR-009"
+ ],
+ "Ex3.MX001": [
+  "MX-001"
+ ],
+ "Ex3.MX002": [
+  "MX-002"
+ ],
+ "Ex3.MX003": [
+  "MX-003"
+ ],
+ "Ex3.MX004": [
+  "MX-004"
+ ],
+ "Ex3.MX005": [
+  "MX-005"
+ ],
+ "Ex3.tainted": [
+  "Y",
+  "Tainted"
+ ],
+ "Ex3.legitimate": [
+  "N",
+  "Legitimate"
+ ],
+ "Ex3.cy2019": [
+  "2019 Revenue ($)",
+  "2019 ($)"
+ ],
+ "Ex3.cy2020": [
+  "2020 Revenue ($)",
+  "2020 ($)"
+ ],
+ "Ex3.cy2021": [
+  "2021 Revenue ($)",
+  "2021 ($)"
+ ],
+ "Ex3.cy2022": [
+  "2022 Revenue ($)",
+  "2022 ($)"
+ ],
+ "Ex3.q1_2023": [
+  "2023 (Q1) Revenue ($)",
+  "2023 Q1 ($)"
+ ],
+ "Ex3.cogs": [
+  "Cost of Goods Sold (COGS)"
+ ],
+ "Ex3.salesForce": [
+  "Sales Force Compensation (Brazil & Mexico)"
+ ],
+ "Ex3.logistics": [
+  "Logistics & Distribution"
+ ],
+ "Ex3.regulatory": [
+  "Regulatory & Market Access Costs"
+ ],
+ "Ex3.taintedRevenueNine": [
+  "relevant revenue",
+  "revenue"
+ ],
+ "Ex3.secTaintedRevenue": [
+  "rather than $38.6 million",
+  "SEC Tainted Revenue (14 hospitals)"
+ ],
+ "Ex3.secDisgorgement": [
+  "disgorgement amount from",
+  "SEC Disgorgement"
+ ],
+ "Ex3.reducedDisgorgement": [
+  "reducing the disgorgement amount",
+  "reduced disgorgement"
+ ],
+ "Ex3.cogsNine": [
+  "COGS"
+ ],
+ "Ex3.legitimateExpenses": [
+  "legitimate expenses",
+  "expense deduction",
+  "Legitimate Direct Expenses"
+ ],
+ "Ex4.catchUpDisadvantagePerTranche": [
+  "LP disadvantage from the 100% catch-up",
+  "LP Disadvantage per $20M Tranche",
+  "Catch-Up Disadvantage"
+ ]
+}
